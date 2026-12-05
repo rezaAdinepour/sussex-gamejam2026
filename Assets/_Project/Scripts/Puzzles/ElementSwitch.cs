@@ -54,8 +54,8 @@ namespace Cloudfall.Puzzles
         private void SetActive(bool active, bool fireEvents)
         {
             IsSignalOn = active;
-            foreach (GameObject go in _activeObjects) if (go != null) go.SetActive(active);
-            foreach (GameObject go in _inactiveObjects) if (go != null) go.SetActive(!active);
+            ObjectToggle.SetAll(_activeObjects, active);
+            ObjectToggle.SetAll(_inactiveObjects, !active);
             if (!fireEvents) return;
             if (active) _onActivated?.Invoke();
             else _onDeactivated?.Invoke();

@@ -85,8 +85,8 @@ namespace Cloudfall.Puzzles
         private void SetLit(bool lit, bool fireEvents)
         {
             IsLit = lit;
-            foreach (GameObject go in _litObjects) if (go != null) go.SetActive(lit);
-            foreach (GameObject go in _outObjects) if (go != null) go.SetActive(!lit);
+            ObjectToggle.SetAll(_litObjects, lit);
+            ObjectToggle.SetAll(_outObjects, !lit);
 
             if (lit) RestartBurnTimer();
             else if (_burnRoutine != null) { StopCoroutine(_burnRoutine); _burnRoutine = null; }

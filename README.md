@@ -15,7 +15,7 @@ A cosy 2D elemental adventure platformer for PC, made for the **Sussex Game Jam 
 
 | | |
 |---|---|
-| Engine | **Unity 6 LTS** (6000.0.x), Universal 2D (URP) template |
+| Engine | **Unity 6 LTS** (6000.3.23f1, Unity 6.3 LTS), Universal 2D (URP) template |
 | Language | C# |
 | Art | 16×16 pixel art, PPU 16, 320×180 reference resolution |
 | Packages | Tilemap + Tilemap Extras, 2D Pixel Perfect, Input System, Cinemachine |
@@ -36,7 +36,8 @@ A cosy 2D elemental adventure platformer for PC, made for the **Sussex Game Jam 
 
 - [x] Concept, story, map overview, palette
 - [x] Unity-ready repo layout (`.gitignore`, folders)
-- [ ] Create Unity project (URP 2D) in repo root
+- [x] Create Unity project (URP 2D) in repo root
+- [x] One-click test level: **Cloudfall → Build Test Level** (see [PLAYER_SETUP.md](docs/PLAYER_SETUP.md))
 - [x] Player controller scripts (fluid movement, squash & stretch, cosy respawn)
 - [x] Element power system + 💧 Water (vines, basins, lifts, flames)
 - [x] 🪨 Earth (stomp, stone blocks, cracked blocks, pressure plates)

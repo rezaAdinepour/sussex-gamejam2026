@@ -11,7 +11,7 @@
 
 | | |
 |---|---|
-| Engine | **Unity 6 LTS** (6000.0.x), *Universal 2D* (URP) template |
+| Engine | **Unity 6 LTS** (6000.3.23f1, Unity 6.3 LTS), *Universal 2D* (URP) template |
 | Language | **C#** |
 | Key packages | 2D Tilemap + Tilemap Extras (Rule Tiles), 2D Pixel Perfect (URP), Input System, Cinemachine, 2D Animation |
 | Platform | Windows PC (Web build optional for itch.io) |

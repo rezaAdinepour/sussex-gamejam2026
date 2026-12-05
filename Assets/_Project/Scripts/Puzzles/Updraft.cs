@@ -1,3 +1,4 @@
+using Cloudfall.Core;
 using Cloudfall.Player;
 using UnityEngine;
 
@@ -36,7 +37,7 @@ namespace Cloudfall.Puzzles
         public void SetActive(bool active)
         {
             IsActive = active;
-            foreach (GameObject go in _activeObjects) if (go != null) go.SetActive(active);
+            ObjectToggle.SetAll(_activeObjects, active);
         }
 
         private void OnTriggerStay2D(Collider2D other)

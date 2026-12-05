@@ -20,9 +20,9 @@ namespace Cloudfall.Puzzles
     [RequireComponent(typeof(Collider2D))]
     public class PressurePlate : MonoBehaviour, IPuzzleSignal
     {
-        public enum Activator { Anything, PlayerOnly, StoneOnly }
+        public enum PlateActivator { Anything, PlayerOnly, StoneOnly }
 
-        [SerializeField] private Activator _activatedBy = Activator.Anything;
+        [SerializeField] private PlateActivator _activatedBy = PlateActivator.Anything;
         [Tooltip("Stay pressed forever after the first press.")]
         [SerializeField] private bool _latch;
         [Tooltip("Reverse the linked platforms (pressed = go back to start).")]
@@ -87,8 +87,8 @@ namespace Cloudfall.Puzzles
             bool isStone = rb.GetComponent<StoneBlock>() != null;
             switch (_activatedBy)
             {
-                case Activator.PlayerOnly: return isPlayer;
-                case Activator.StoneOnly:  return isStone;
+                case PlateActivator.PlayerOnly: return isPlayer;
+                case PlateActivator.StoneOnly:  return isStone;
                 default:                   return isPlayer || isStone || rb.bodyType == RigidbodyType2D.Dynamic;
             }
         }

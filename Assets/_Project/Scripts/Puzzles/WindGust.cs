@@ -1,3 +1,4 @@
+using Cloudfall.Core;
 using Cloudfall.Player;
 using UnityEngine;
 
@@ -67,7 +68,7 @@ namespace Cloudfall.Puzzles
         private void SetBlowing(bool blowing)
         {
             IsBlowing = blowing;
-            foreach (GameObject go in _blowingObjects) if (go != null) go.SetActive(blowing);
+            ObjectToggle.SetAll(_blowingObjects, blowing);
         }
 
         private void OnTriggerStay2D(Collider2D other)

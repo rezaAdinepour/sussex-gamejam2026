@@ -2,7 +2,7 @@
 
 ## Creating the Unity project (one person, once)
 
-1. Install **Unity 6 LTS (6000.0.x)** via Unity Hub (confirmed team version). **Everyone must use the exact same patch version** (e.g. all on 6000.0.xxf1). Write it here once chosen.
+1. Install **Unity 6.3 LTS (6000.3.23f1)** via Unity Hub (confirmed team version). **Everyone must use this exact version.**
 2. Clone this repo.
 3. Unity Hub → **New project** → template **Universal 2D** → set *Location* to the folder **containing** the repo and *Project name* to `sussex-gamejam2026`. Unity creates `ProjectSettings/`, `Packages/` etc. in the repo root, next to `Assets/`.
    (If Hub refuses a non-empty folder, create the project elsewhere and move `Assets/`, `Packages/`, `ProjectSettings/` into the repo root.)

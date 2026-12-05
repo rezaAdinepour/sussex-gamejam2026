@@ -1,4 +1,5 @@
 using System.Collections;
+using Cloudfall.Core;
 using Cloudfall.Elements;
 using UnityEngine;
 using UnityEngine.Events;
@@ -32,8 +33,7 @@ namespace Cloudfall.Puzzles
 
         private void Awake()
         {
-            foreach (GameObject part in _vineParts)
-                if (part != null) part.SetActive(false);
+            ObjectToggle.SetAll(_vineParts, false);
         }
 
         public void OnWatered(WaterHit hit)
@@ -55,7 +55,7 @@ namespace Cloudfall.Puzzles
 
         private IEnumerator GrowRoutine()
         {
-            foreach (GameObject part in _vineParts)
+            foreach (GameObject part in _vineParts ?? new GameObject[0])
             {
                 if (part == null) continue;
                 part.SetActive(true);

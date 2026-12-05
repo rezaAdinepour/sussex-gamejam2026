@@ -3,6 +3,17 @@
 How to get Nim running and jumping in a greybox scene with the scripts in
 `Assets/_Project/Scripts/Player` and `Assets/_Project/Scripts/Core`.
 
+
+## Quick start: one click
+In Unity choose **Cloudfall → Build Test Level** in the top menu bar. It creates `Assets/_Project/Scenes/TestLevel.unity`
+with Nim, a follow camera, the respawn message UI and one example of every power and puzzle
+(Water → Earth → Fire → Air → finale runes). All four powers are unlocked. Press ▶ Play.
+
+Controls: **A/D** move, **Space** jump (hold to glide in Air form), **J** use power, **Q/E** switch form.
+If Unity asks to *Import TMP Essentials*, click it. Running the menu item again rebuilds the scene.
+
+The manual steps below explain how the pieces fit together if you build your own scene.
+
 > Before this, create the Unity project first. See [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md).
 
 ## 1. Layers

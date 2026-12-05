@@ -1,4 +1,5 @@
 using System.Collections;
+using Cloudfall.Core;
 using Cloudfall.Elements;
 using UnityEngine;
 using UnityEngine.Events;
@@ -75,8 +76,8 @@ namespace Cloudfall.Puzzles
         private void SetCool(bool cool, bool fireEvents)
         {
             IsCool = cool;
-            foreach (GameObject go in _hotObjects) if (go != null) go.SetActive(!cool);
-            foreach (GameObject go in _coolObjects) if (go != null) go.SetActive(cool);
+            ObjectToggle.SetAll(_hotObjects, !cool);
+            ObjectToggle.SetAll(_coolObjects, cool);
             if (!fireEvents) return;
             if (cool) _onCooled?.Invoke();
             else _onReheated?.Invoke();
@@ -84,6 +85,7 @@ namespace Cloudfall.Puzzles
 
         private void SetBlink(bool visible)
         {
+            if (_coolObjects == null) return;
             foreach (GameObject go in _coolObjects)
             {
                 if (go == null) continue;
