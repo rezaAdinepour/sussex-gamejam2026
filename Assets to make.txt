@@ -1,0 +1,33 @@
+Assets To make	Person	Complete? y/n
+Air character		n
+Earth char		n
+fire char		n
+water char		n
+crumbly block		n
+swampy puddle		n
+pushable block/boulder		n
+elemental gems/pickups		n
+terrain		n
+slope		n
+fire sprite		n
+tree		n
+vines		n
+geyser		n
+clouds		n
+background		n
+ walk cycles a		n
+walk cycles e		n
+walk cyccles f		n
+walk cycles w		n
+earth to mud		n
+fire blow out		n
+water to steam		n
+struggling air		n
+jumping animation		n
+double jump		n
+falling		n
+dash/run		n
+smash anim		n
+wall jump/glide		n
+burn/melt/stick		n
+swimming		n
