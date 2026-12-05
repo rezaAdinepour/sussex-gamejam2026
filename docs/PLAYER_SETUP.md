@@ -37,6 +37,7 @@ If you leave this empty the controller uses built-in defaults, but then the grou
 
 ## 6. Hazards and checkpoints
 - **Pit:** an empty object with a **BoxCollider2D (Is Trigger)** + **Hazard** (*Kind = Fall*). Always sends Nim back ("Watch your step!").
+- **Updrafts:** see [FIRE_POWER.md](FIRE_POWER.md).
 - **Water, fire, lava, wind:** **Hazard** with *Kind = Element* and the matching *Element*. It only harms the form weak to it (Earth←Water, Water←Fire, Fire←Air). Tick *Harms All Forms* for deadly stuff like deep lava.
 - **Messages UI:** Canvas → Panel with **CanvasGroup** + **DefeatMessageUI** → child *TextMeshPro - Text (UI)* assigned to *Text*. Shows Ben's lines when Nim poofs.
 - **Form colour:** add **PlayerFormVisuals** to the Player (draw Nim in white so the tint reads).

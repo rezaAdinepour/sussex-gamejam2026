@@ -137,6 +137,6 @@ Each shrine releases a small spirit that follows Nim and shows the active power:
 3. ✅ Player controller scripts (movement, visuals, respawn): see [PLAYER_SETUP.md](PLAYER_SETUP.md)
 4. ⬜ Tilemap + Region 0–1 greybox
 5. ✅ Power system (`ElementPower`, `PlayerElements`, orbs) + Water and its puzzles: see [WATER_POWER.md](WATER_POWER.md)
-6. 🟡 Earth ✅ (see [EARTH_POWER.md](EARTH_POWER.md)), Fire ⬜, Air ⬜ + their puzzles
+6. 🟡 Earth ✅ (see [EARTH_POWER.md](EARTH_POWER.md)), Fire ✅ (see [FIRE_POWER.md](FIRE_POWER.md)), Air ⬜ + their puzzles
 7. ⬜ Art pass, audio, UI, intro/ending
 8. ⬜ Polish, build, submit

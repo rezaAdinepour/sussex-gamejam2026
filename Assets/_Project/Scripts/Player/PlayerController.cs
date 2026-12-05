@@ -51,7 +51,12 @@ namespace Cloudfall.Player
         /// </summary>
         public Vector2? VelocityOverride { get; set; }
 
+        /// <summary>True during a physics step where an updraft is lifting Nim.</summary>
+        public bool IsLifted { get; private set; }
+
         // ---------- Internals ----------
+        private float _liftAcceleration;   // requested this step by updrafts (strongest wins)
+        private float _liftMaxRiseSpeed;
         private Rigidbody2D _rb;
         private PlayerInputReader _input;
         private readonly List<Collider2D> _groundHits = new List<Collider2D>(4);
@@ -76,6 +81,7 @@ namespace Cloudfall.Player
 
             _rb.bodyType = RigidbodyType2D.Dynamic;
             _rb.freezeRotation = true;
+            _rb.sleepMode = RigidbodySleepMode2D.NeverSleep; // keep trigger "stay" events (updrafts, hazards) firing
             _rb.interpolation = RigidbodyInterpolation2D.Interpolate;
             _rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
 
@@ -126,6 +132,7 @@ namespace Cloudfall.Player
                 if (forced.y < 0f) _lastFallSpeed = -forced.y;
                 _lastPlatformVelocity = Vector2.zero;
                 _rb.linearVelocity = forced;
+                ClearLift();
                 return;
             }
 
@@ -183,6 +190,19 @@ namespace Cloudfall.Player
                 else if (v.y < 0f)
                     gravityMultiplier = s.fallGravityMultiplier;   // weightier fall
             }
+
+            // ---- Updrafts: rise toward the lift's max speed, no gravity while inside ----
+            IsLifted = _liftAcceleration > 0f;
+            if (IsLifted)
+            {
+                if (v.y < _liftMaxRiseSpeed)
+                    v.y = Mathf.Min(v.y + _liftAcceleration * dt, _liftMaxRiseSpeed);
+                gravityMultiplier = 0f;
+                _isJumping = false;
+                _inJumpArc = false;
+            }
+            ClearLift();
+
             float worldGravity = Mathf.Max(0.0001f, Mathf.Abs(Physics2D.gravity.y));
             _rb.gravityScale = s.Gravity / worldGravity * gravityMultiplier;
 
@@ -253,7 +273,24 @@ namespace Cloudfall.Player
             _lastFallSpeed = 0f;
         }
 
-        /// <summary>Add an external impulse (updrafts, bounce pads, gusts).</summary>
+        /// <summary>
+        /// Lift Nim upward during the next physics step (updrafts). Call it every physics step
+        /// while Nim is inside, e.g. from OnTriggerStay2D. The strongest request wins.
+        /// </summary>
+        public void ApplyLift(float acceleration, float maxRiseSpeed)
+        {
+            if (acceleration <= _liftAcceleration) return;
+            _liftAcceleration = acceleration;
+            _liftMaxRiseSpeed = maxRiseSpeed;
+        }
+
+        private void ClearLift()
+        {
+            _liftAcceleration = 0f;
+            _liftMaxRiseSpeed = 0f;
+        }
+
+        /// <summary>Add an external impulse (bounce pads, gusts).</summary>
         public void AddVelocity(Vector2 delta)
         {
             _rb.linearVelocity += delta;

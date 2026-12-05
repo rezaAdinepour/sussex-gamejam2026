@@ -1,3 +1,4 @@
+using System.Collections;
 using Cloudfall.Elements;
 using UnityEngine;
 using UnityEngine.Events;
@@ -5,35 +6,52 @@ using UnityEngine.Events;
 namespace Cloudfall.Puzzles
 {
     /// <summary>
-    /// A fire that blocks the path (Ember Woods / Ember Peak). Water douses it.
-    /// The Fire power will later re-light flames through <see cref="Ignite"/> (braziers, torches).
+    /// Anything that burns: a fire blocking the path, a brazier, a torch.
+    ///  • Water douses it.   • A Fire spark lights it.
+    /// Untick "Start Lit" for braziers/torches the player must light. Use with FlameLock to open doors
+    /// when several braziers are lit. "Burn Duration" makes lit flames go out again (timing puzzles).
     ///
-    /// Setup: a Collider2D for the blob to hit. Put the flame sprite and any Hazard / blocking
-    /// collider on child objects listed in "Lit Objects": they are switched off when doused.
+    /// Setup: a Collider2D for blobs/sparks to hit. Put the flame sprite, light, heat Hazard
+    /// (Kind = Element, Element = Fire) or blocker on child objects listed in "Lit Objects".
     /// </summary>
-    public class Flame : MonoBehaviour, IWaterReactive
+    public class Flame : MonoBehaviour, IWaterReactive, IFireReactive
     {
         [SerializeField] private bool _startLit = true;
         [SerializeField] private int _waterNeeded = 1;
+        [Tooltip("Can Water put this out? (Untick for sacred braziers that must stay lit.)")]
+        [SerializeField] private bool _canBeDoused = true;
+        [Tooltip("Can a Fire spark light this?")]
+        [SerializeField] private bool _canBeLit = true;
+        [Tooltip("Seconds a lit flame keeps burning before going out by itself (0 = forever).")]
+        [SerializeField] private float _burnDuration;
+
         [Tooltip("Objects active only while lit (flame sprite, light, Hazard, blocker).")]
         [SerializeField] private GameObject[] _litObjects;
-        [Tooltip("Objects active only while out (smoke puff, charred log).")]
+        [Tooltip("Objects active only while out (smoke puff, charred log, cold brazier).")]
         [SerializeField] private GameObject[] _outObjects;
 
         [SerializeField] private UnityEvent _onDoused;
         [SerializeField] private UnityEvent _onIgnited;
 
         public bool IsLit { get; private set; }
+        /// <summary>Raised whenever the lit state changes (used by FlameLock).</summary>
+        public event System.Action<Flame> LitChanged;
 
         private int _waterReceived;
+        private Coroutine _burnRoutine;
 
         private void Awake() => SetLit(_startLit, false);
 
         public void OnWatered(WaterHit hit)
         {
-            if (!IsLit) return;
+            if (!IsLit || !_canBeDoused) return;
             _waterReceived++;
             if (_waterReceived >= _waterNeeded) Douse();
+        }
+
+        public void OnIgnited(FireHit hit)
+        {
+            if (_canBeLit) Ignite();
         }
 
         public void Douse()
@@ -44,7 +62,11 @@ namespace Cloudfall.Puzzles
 
         public void Ignite()
         {
-            if (IsLit) return;
+            if (IsLit)
+            {
+                RestartBurnTimer(); // re-lighting a timed flame tops it up
+                return;
+            }
             _waterReceived = 0;
             SetLit(true, true);
         }
@@ -54,9 +76,27 @@ namespace Cloudfall.Puzzles
             IsLit = lit;
             foreach (GameObject go in _litObjects) if (go != null) go.SetActive(lit);
             foreach (GameObject go in _outObjects) if (go != null) go.SetActive(!lit);
+
+            if (lit) RestartBurnTimer();
+            else if (_burnRoutine != null) { StopCoroutine(_burnRoutine); _burnRoutine = null; }
+
             if (!fireEvents) return;
             if (lit) _onIgnited?.Invoke();
             else _onDoused?.Invoke();
+            LitChanged?.Invoke(this);
+        }
+
+        private void RestartBurnTimer()
+        {
+            if (_burnRoutine != null) StopCoroutine(_burnRoutine);
+            _burnRoutine = _burnDuration > 0f && isActiveAndEnabled ? StartCoroutine(BurnOut()) : null;
+        }
+
+        private IEnumerator BurnOut()
+        {
+            yield return new WaitForSeconds(_burnDuration);
+            _burnRoutine = null;
+            Douse();
         }
     }
 }

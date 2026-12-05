@@ -29,6 +29,7 @@ A cosy 2D elemental adventure platformer for PC, made for the **Sussex Game Jam 
 - [Player setup](docs/PLAYER_SETUP.md): build a test scene with Nim in about 10 minutes
 - [Water power](docs/WATER_POWER.md): setup and puzzle building guide
 - [Earth power](docs/EARTH_POWER.md): stomp, stone blocks, cracked blocks, pressure plates
+- [Fire power](docs/FIRE_POWER.md): sparks, braziers, thorns, updrafts, cooling lava
 
 ## Status
 
@@ -38,6 +39,7 @@ A cosy 2D elemental adventure platformer for PC, made for the **Sussex Game Jam 
 - [x] Player controller scripts (fluid movement, squash & stretch, cosy respawn)
 - [x] Element power system + 💧 Water (vines, basins, lifts, flames)
 - [x] 🪨 Earth (stomp, stone blocks, cracked blocks, pressure plates)
-- [ ] Fire, Air powers + puzzles
+- [x] 🔥 Fire (sparks, braziers, flame locks, thorns, updrafts, cooling lava)
+- [ ] 🌬️ Air power + puzzles
 - [ ] Art, audio, UI, intro and ending
 - [ ] Build and submit
