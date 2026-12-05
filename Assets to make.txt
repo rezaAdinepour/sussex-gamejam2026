@@ -3,7 +3,7 @@ Air character		n
 Earth char		yes 
 fire char		yes
 water char		yes 
-crumbly block		n
+crumbly block		yes
 swampy puddle		n
 pushable block/boulder		yes 
 elemental gems/pickups		yes 
