@@ -1,13 +1,13 @@
 Assets To make	Person	Complete? y/n
 Air character		n
 Earth char		yes 
-fire char		n
+fire char		yes
 water char		yes 
 crumbly block		n
 swampy puddle		n
-pushable block/boulder		yes BEN A
-elemental gems/pickups		yes BEN A
-terrain		yes BEN A
+pushable block/boulder		yes 
+elemental gems/pickups		yes 
+terrain		yes 
 slope		n
 fire sprite		n
 tree		n
