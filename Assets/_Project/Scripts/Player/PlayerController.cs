@@ -44,6 +44,13 @@ namespace Cloudfall.Player
         /// </summary>
         public float? FallSpeedOverride { get; set; }
 
+        /// <summary>
+        /// When set, normal movement is skipped and Nim moves at exactly this velocity with no gravity
+        /// (Earth stomp, dashes, cutscene moves). Ground checks and Landed events still run.
+        /// Cleared automatically by <see cref="Teleport"/>.
+        /// </summary>
+        public Vector2? VelocityOverride { get; set; }
+
         // ---------- Internals ----------
         private Rigidbody2D _rb;
         private PlayerInputReader _input;
@@ -109,6 +116,17 @@ namespace Cloudfall.Player
             else
             {
                 _coyoteTimer -= dt;
+            }
+
+            // ---- Scripted movement (stomp etc.) replaces everything below ----
+            if (VelocityOverride.HasValue)
+            {
+                Vector2 forced = VelocityOverride.Value;
+                _rb.gravityScale = 0f;
+                if (forced.y < 0f) _lastFallSpeed = -forced.y;
+                _lastPlatformVelocity = Vector2.zero;
+                _rb.linearVelocity = forced;
+                return;
             }
 
             // ---- Horizontal: accelerate toward target speed ----
@@ -225,6 +243,7 @@ namespace Cloudfall.Player
             _rb.position = position;
             transform.position = position;
             _rb.linearVelocity = Vector2.zero;
+            VelocityOverride = null;
             _lastPlatformVelocity = Vector2.zero;
             _groundMover = null;
             _jumpBufferTimer = 0f;

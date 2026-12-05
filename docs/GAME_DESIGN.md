@@ -52,7 +52,7 @@ Nim starts with only run and jump. Each region gives one power, and later region
 | Power | How it's earned | What it does | Puzzle uses |
 |---|---|---|---|
 | 💧 **Water**: *Splash* | Tide Pools shrine | Shoots a water blob | Grow seed pods into **vine ladders**, fill basins to **raise floating platforms**, douse fires |
-| 🪨 **Earth**: *Stone* | Crystal Hollow shrine | Ground-pound and summon one stone block | **Break cracked blocks**, hold down **pressure plates**, block-as-platform |
+| 🪨 **Earth**: *Stone* | Crystal Hollow shrine | In the air: stomp. On the ground: summon one stone block | **Break cracked blocks**, hold down **pressure plates**, block-as-platform |
 | 🔥 **Fire**: *Ember* | Ember Peak shrine | Throw a spark | **Burn thorn vines**, **light braziers** (open doors), heat air into **updrafts** |
 | 🌬️ **Air**: *Gust* | Skyroot Isle shrine | Double jump, glide, push | Ride **updrafts**, spin **windmills**, push objects from a distance |
 
@@ -137,6 +137,6 @@ Each shrine releases a small spirit that follows Nim and shows the active power:
 3. ✅ Player controller scripts (movement, visuals, respawn): see [PLAYER_SETUP.md](PLAYER_SETUP.md)
 4. ⬜ Tilemap + Region 0–1 greybox
 5. ✅ Power system (`ElementPower`, `PlayerElements`, orbs) + Water and its puzzles: see [WATER_POWER.md](WATER_POWER.md)
-6. ⬜ Earth, Fire, Air + their puzzles
+6. 🟡 Earth ✅ (see [EARTH_POWER.md](EARTH_POWER.md)), Fire ⬜, Air ⬜ + their puzzles
 7. ⬜ Art pass, audio, UI, intro/ending
 8. ⬜ Polish, build, submit
