@@ -113,8 +113,8 @@ Each shrine releases a small spirit that follows Nim and shows the active power:
 
 ## 7. Production plan (step by step)
 1. ✅ Concept, story, map overview
-2. ⬜ Unity project setup (URP 2D, pixel perfect camera, folder structure)
-3. ⬜ Player controller (movement feel first!)
+2. 🟡 Unity project setup: repo layout ✅, Unity project to be created from the Universal 2D template
+3. ✅ Player controller scripts (movement, visuals, respawn): see [PLAYER_SETUP.md](PLAYER_SETUP.md)
 4. ⬜ Tilemap + Region 0–1 greybox
 5. ⬜ Power system (base `ElementPower` class) + Water
 6. ⬜ Earth, Fire, Air + their puzzles

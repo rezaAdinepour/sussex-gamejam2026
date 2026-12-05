@@ -26,13 +26,14 @@ A cosy 2D elemental adventure platformer for PC, made for the **Sussex Game Jam 
 - [Map overview](docs/map/MAP_OVERVIEW.md): world layout and tile legend
 - [Art direction](docs/art/ART_DIRECTION.md): palette and pixel import rules
 - [Project structure](docs/PROJECT_STRUCTURE.md): Unity folders, naming, git rules for the team
+- [Player setup](docs/PLAYER_SETUP.md): build a test scene with Nim in about 10 minutes
 
 ## Status
 
 - [x] Concept, story, map overview, palette
 - [x] Unity-ready repo layout (`.gitignore`, folders)
 - [ ] Create Unity project (URP 2D) in repo root
-- [ ] Player controller (fluid movement)
+- [x] Player controller scripts (fluid movement, squash & stretch, cosy respawn)
 - [ ] Element power system + puzzles
 - [ ] Art, audio, UI, intro and ending
 - [ ] Build and submit
