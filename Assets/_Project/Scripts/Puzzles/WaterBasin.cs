@@ -1,3 +1,5 @@
+using System;
+using Cloudfall.Core;
 using Cloudfall.Elements;
 using UnityEngine;
 using UnityEngine.Events;
@@ -11,7 +13,7 @@ namespace Cloudfall.Puzzles
     /// Setup: Collider2D for the blob to hit (trigger or solid), a child "WaterLevel" sprite with
     /// its pivot at the bottom (it is scaled on Y from 0 → full), and the MovingPlatforms to drive.
     /// </summary>
-    public class WaterBasin : MonoBehaviour, IWaterReactive
+    public class WaterBasin : MonoBehaviour, IWaterReactive, IPuzzleSignal
     {
         [SerializeField, Range(0.05f, 1f)] private float _fillPerHit = 0.25f;
         [Tooltip("How fast it drains per second (0 = never). Makes timing puzzles.")]
@@ -32,6 +34,10 @@ namespace Cloudfall.Puzzles
 
         public float Fill01 => _fill;
         public bool IsFull => _fill >= 1f;
+
+        // IPuzzleSignal: "on" while full (used by PuzzleLock).
+        public bool IsSignalOn => _wasFull;
+        public event Action SignalChanged;
 
         private float _fill;
         private float _shownFill;
@@ -65,9 +71,15 @@ namespace Cloudfall.Puzzles
         private void SetFill(float value)
         {
             float old = _fill;
+            bool wasSignal = _wasFull;
             _fill = Mathf.Clamp01(value);
             if (Mathf.Approximately(old, _fill)) return;
+            UpdateFullState();
+            if (wasSignal != _wasFull) SignalChanged?.Invoke();
+        }
 
+        private void UpdateFullState()
+        {
             _onFillChanged?.Invoke(_fill);
             DrivePlatforms();
 

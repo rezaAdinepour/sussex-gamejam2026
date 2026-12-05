@@ -57,6 +57,9 @@ namespace Cloudfall.Player
         // ---------- Internals ----------
         private float _liftAcceleration;   // requested this step by updrafts (strongest wins)
         private float _liftMaxRiseSpeed;
+        private float _windRequestX;       // requested this step by wind zones (strongest wins)
+        private float _windX;              // current wind push, eased toward the request
+        private const float WindResponse = 30f; // tiles/s² — how fast wind picks up / dies down
         private Rigidbody2D _rb;
         private PlayerInputReader _input;
         private readonly List<Collider2D> _groundHits = new List<Collider2D>(4);
@@ -132,7 +135,9 @@ namespace Cloudfall.Player
                 if (forced.y < 0f) _lastFallSpeed = -forced.y;
                 _lastPlatformVelocity = Vector2.zero;
                 _rb.linearVelocity = forced;
+                _windX = 0f;
                 ClearLift();
+                _windRequestX = 0f;
                 return;
             }
 
@@ -140,7 +145,7 @@ namespace Cloudfall.Player
             // Work in "run velocity" (relative to the platform under us) so moving
             // platforms carry Nim without fighting the acceleration curve.
             Vector2 platformVelocity = IsGrounded && _groundMover != null ? _groundMover.Velocity : Vector2.zero;
-            float runX = v.x - _lastPlatformVelocity.x;
+            float runX = v.x - _lastPlatformVelocity.x - _windX;
 
             float moveX = InputLocked ? 0f : _input.MoveX;
             float targetX = moveX * s.maxRunSpeed;
@@ -153,7 +158,11 @@ namespace Cloudfall.Player
             runX = Mathf.MoveTowards(runX, targetX, accel * dt);
             if (hasInput) FacingDirection = targetX > 0f ? 1 : -1;
 
-            v.x = runX + platformVelocity.x;
+            // Wind (gust zones) is added on top of running, easing in and out.
+            _windX = Mathf.MoveTowards(_windX, _windRequestX, WindResponse * dt);
+            _windRequestX = 0f;
+
+            v.x = runX + platformVelocity.x + _windX;
             // Stick to platforms moving down instead of bouncing off them.
             if (IsGrounded && platformVelocity.y < 0f) v.y = Mathf.Min(v.y, platformVelocity.y);
             _lastPlatformVelocity = platformVelocity;
@@ -264,6 +273,8 @@ namespace Cloudfall.Player
             transform.position = position;
             _rb.linearVelocity = Vector2.zero;
             VelocityOverride = null;
+            _windX = 0f;
+            _windRequestX = 0f;
             _lastPlatformVelocity = Vector2.zero;
             _groundMover = null;
             _jumpBufferTimer = 0f;
@@ -282,6 +293,15 @@ namespace Cloudfall.Player
             if (acceleration <= _liftAcceleration) return;
             _liftAcceleration = acceleration;
             _liftMaxRiseSpeed = maxRiseSpeed;
+        }
+
+        /// <summary>
+        /// Push Nim sideways during the next physics step (wind gusts), in tiles/s. Call it every
+        /// physics step while Nim is inside, e.g. from OnTriggerStay2D. The strongest request wins.
+        /// </summary>
+        public void ApplyWind(float velocityX)
+        {
+            if (Mathf.Abs(velocityX) > Mathf.Abs(_windRequestX)) _windRequestX = velocityX;
         }
 
         private void ClearLift()

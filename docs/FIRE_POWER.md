@@ -21,9 +21,9 @@ Fire is regained at **Ember Peak**. Nim flicks a fast, almost straight spark.
 | `FireSpark` | Elements | The projectile, calls `IFireReactive.OnIgnited` on what it hits |
 | `IFireReactive` | Elements | Interface: implement it to react to sparks |
 | `Flame` *(updated)* | Puzzles | Fires, braziers, torches. Water douses, sparks light. Optional *Burn Duration* |
-| `FlameLock` | Puzzles | Opens doors and turns on updrafts when **all** listed flames are lit |
+| `PuzzleLock` | Puzzles | Opens doors and turns on updrafts when its inputs (flames, plates, basins…) are solved |
 | `BurnableThorns` | Puzzles | Thorn hedge that burns away, and the fire **spreads** to touching thorns |
-| `Updraft` | Puzzles | Rising air that lifts Nim (can be switched on by a FlameLock) |
+| `Updraft` | Puzzles | Rising air that lifts Nim (can be switched on by a PuzzleLock) |
 | `CoolableLava` | Puzzles | Water cools lava into a stone platform that melts again after a while |
 
 Player change: `PlayerController.ApplyLift(...)` (used by updrafts, and later by Air) and the player body never sleeps, so trigger zones keep working while Nim stands still.
@@ -43,8 +43,8 @@ Brazier (BoxCollider2D trigger, Flame: Start Lit = OFF)
 - *Can Be Doused* off = stays lit even if water hits it.
 - *Burn Duration* = 5 → **timing puzzle**: light both braziers before the first goes out (throwing another spark tops it up).
 
-### Flame lock (both braziers → door / updraft)
-Empty object with **FlameLock**: drag the braziers into *Flames*, the door (`MovingPlatform`, Driven) into *Linked Platforms*, and/or an `Updraft` into *Linked Updrafts*.
+### Puzzle lock (both braziers → door / updraft)
+Empty object with **PuzzleLock** (*Mode = All*): drag the braziers into *Inputs*, the door (`MovingPlatform`, Driven) into *Linked Platforms*, and/or an `Updraft` into *Linked Updrafts*.
 
 ### Thorns (burn the hedge)
 Each tile: SpriteRenderer + solid BoxCollider2D (Ground) + **BurnableThorns**. Place them touching; one spark burns the whole hedge (*Spread Radius* 1.1). Add a child trigger **Hazard** if they should sting.
@@ -69,7 +69,7 @@ Splash it with Water and it becomes stone for *Cool Duration* seconds, blinking 
 1. **Challenge (earn the power):** a lava pool blocks the crater. Cool a path with **Water**, **stomp** (Earth) through a cracked floor into the chamber and grab `Orb_Fire`.
 2. **Teach:** a thorn hedge blocks the exit. One spark burns it all.
 3. **Form twist:** a corridor of flames. Fire-Nim walks through safely, but Water-Nim would turn to steam.
-4. **Test:** two braziers with *Burn Duration* on either side of the chamber, wired to a **FlameLock** that turns on an **Updraft** out of the crater.
+4. **Test:** two braziers with *Burn Duration* on either side of the chamber, wired to a **PuzzleLock** that turns on an **Updraft** out of the crater.
 5. **Form twist (Ben's rule):** the updraft is Air. **Switch away from Fire** before jumping in, or the spark goes out.
 
 ## Making new fire-reactive objects

@@ -7,7 +7,8 @@ namespace Cloudfall.Elements
     ///   Earth form + Water = mud        ("Earth and Water don't mix!")
     ///   Water form + Fire  = steam      ("Water and Fire don't mix!")
     ///   Fire form  + Air   = blown out  ("Fire and Air don't mix!")
-    ///   Air form           = no weakness yet (team to decide)
+    ///   Air form   + Earth = grounded   ("Air and Earth don't mix!")  (team decision)
+    /// The four weaknesses form a loop: Earth ← Water ← Fire ← Air ← Earth.
     /// </summary>
     public static class ElementRules
     {
@@ -19,7 +20,7 @@ namespace Cloudfall.Elements
                 case ElementType.Earth: return ElementType.Water;
                 case ElementType.Water: return ElementType.Fire;
                 case ElementType.Fire:  return ElementType.Air;
-                case ElementType.Air:   return ElementType.None;
+                case ElementType.Air:   return ElementType.Earth;
                 default:                return ElementType.None;
             }
         }

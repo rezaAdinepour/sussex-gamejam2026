@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using Cloudfall.Core;
 using Cloudfall.Elements;
 using UnityEngine;
 using UnityEngine.Events;
@@ -7,14 +9,14 @@ namespace Cloudfall.Puzzles
 {
     /// <summary>
     /// Anything that burns: a fire blocking the path, a brazier, a torch.
-    ///  • Water douses it.   • A Fire spark lights it.
-    /// Untick "Start Lit" for braziers/torches the player must light. Use with FlameLock to open doors
+    ///  • Water douses it.   • A Fire spark lights it.   • An Air gust blows it out.
+    /// Untick "Start Lit" for braziers/torches the player must light. Use with PuzzleLock to open doors
     /// when several braziers are lit. "Burn Duration" makes lit flames go out again (timing puzzles).
     ///
     /// Setup: a Collider2D for blobs/sparks to hit. Put the flame sprite, light, heat Hazard
     /// (Kind = Element, Element = Fire) or blocker on child objects listed in "Lit Objects".
     /// </summary>
-    public class Flame : MonoBehaviour, IWaterReactive, IFireReactive
+    public class Flame : MonoBehaviour, IWaterReactive, IFireReactive, IAirReactive, IPuzzleSignal
     {
         [SerializeField] private bool _startLit = true;
         [SerializeField] private int _waterNeeded = 1;
@@ -22,6 +24,8 @@ namespace Cloudfall.Puzzles
         [SerializeField] private bool _canBeDoused = true;
         [Tooltip("Can a Fire spark light this?")]
         [SerializeField] private bool _canBeLit = true;
+        [Tooltip("Can an Air gust blow this out? (\"Fire and Air don't mix!\")")]
+        [SerializeField] private bool _canBeBlownOut = true;
         [Tooltip("Seconds a lit flame keeps burning before going out by itself (0 = forever).")]
         [SerializeField] private float _burnDuration;
 
@@ -34,8 +38,10 @@ namespace Cloudfall.Puzzles
         [SerializeField] private UnityEvent _onIgnited;
 
         public bool IsLit { get; private set; }
-        /// <summary>Raised whenever the lit state changes (used by FlameLock).</summary>
-        public event System.Action<Flame> LitChanged;
+
+        // IPuzzleSignal: "on" while lit (used by PuzzleLock).
+        public bool IsSignalOn => IsLit;
+        public event Action SignalChanged;
 
         private int _waterReceived;
         private Coroutine _burnRoutine;
@@ -52,6 +58,11 @@ namespace Cloudfall.Puzzles
         public void OnIgnited(FireHit hit)
         {
             if (_canBeLit) Ignite();
+        }
+
+        public void OnGusted(AirHit hit)
+        {
+            if (_canBeBlownOut) Douse();
         }
 
         public void Douse()
@@ -83,7 +94,7 @@ namespace Cloudfall.Puzzles
             if (!fireEvents) return;
             if (lit) _onIgnited?.Invoke();
             else _onDoused?.Invoke();
-            LitChanged?.Invoke(this);
+            SignalChanged?.Invoke();
         }
 
         private void RestartBurnTimer()

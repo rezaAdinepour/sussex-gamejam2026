@@ -30,6 +30,7 @@ A cosy 2D elemental adventure platformer for PC, made for the **Sussex Game Jam 
 - [Water power](docs/WATER_POWER.md): setup and puzzle building guide
 - [Earth power](docs/EARTH_POWER.md): stomp, stone blocks, cracked blocks, pressure plates
 - [Fire power](docs/FIRE_POWER.md): sparks, braziers, thorns, updrafts, cooling lava
+- [Air power](docs/AIR_POWER.md): double jump, glide, gust, windmills, wind zones, finale runes
 
 ## Status
 
@@ -40,6 +41,6 @@ A cosy 2D elemental adventure platformer for PC, made for the **Sussex Game Jam 
 - [x] Element power system + 💧 Water (vines, basins, lifts, flames)
 - [x] 🪨 Earth (stomp, stone blocks, cracked blocks, pressure plates)
 - [x] 🔥 Fire (sparks, braziers, flame locks, thorns, updrafts, cooling lava)
-- [ ] 🌬️ Air power + puzzles
+- [x] 🌬️ Air (double jump, glide, gust, air dash, windmills, wind zones, element runes, puzzle locks)
 - [ ] Art, audio, UI, intro and ending
 - [ ] Build and submit

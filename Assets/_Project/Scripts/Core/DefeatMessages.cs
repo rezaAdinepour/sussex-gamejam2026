@@ -57,6 +57,16 @@ namespace Cloudfall.Core
                     "CharName's spark has been put out. Fire and Air don't mix!",
                 },
             },
+            new ElementalLines
+            {
+                // Added in Ben's style for the team decision "Air is weak to Earth".
+                form = ElementType.Air, cause = ElementType.Earth, lines = new[]
+                {
+                    "CharName has been grounded. Air and Earth don't mix!",
+                    "CharName has been crushed flat. Air and Earth don't mix!",
+                    "CharName has been buried in the dirt. Air and Earth don't mix!",
+                },
+            },
         };
 
         [TextArea]

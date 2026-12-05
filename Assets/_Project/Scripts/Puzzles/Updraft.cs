@@ -5,7 +5,7 @@ namespace Cloudfall.Puzzles
 {
     /// <summary>
     /// A column of rising warm air that lifts Nim (Ember Peak → Skyroot Isle, Windy Cliffs).
-    /// Can start off and be switched on by a FlameLock ("lit braziers heat the air").
+    /// Can start off and be switched on by a PuzzleLock ("lit braziers heat the air").
     ///
     /// Updrafts are AIR: add a Hazard (Kind = Element, Element = Air) on a child listed in
     /// "Active Objects" and Fire-form Nim gets blown out ("Fire and Air don't mix!").

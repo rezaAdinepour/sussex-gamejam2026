@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Cloudfall.Core;
 using Cloudfall.Elements;
 using Cloudfall.Player;
 using UnityEngine;
@@ -16,7 +18,7 @@ namespace Cloudfall.Puzzles
     /// Setup: a trigger Collider2D on top of the plate, a child "PlateVisual" sprite that sinks when pressed.
     /// </summary>
     [RequireComponent(typeof(Collider2D))]
-    public class PressurePlate : MonoBehaviour
+    public class PressurePlate : MonoBehaviour, IPuzzleSignal
     {
         public enum Activator { Anything, PlayerOnly, StoneOnly }
 
@@ -37,6 +39,10 @@ namespace Cloudfall.Puzzles
         [SerializeField] private UnityEvent _onReleased;
 
         public bool IsPressed { get; private set; }
+
+        // IPuzzleSignal: "on" while pressed (used by PuzzleLock).
+        public bool IsSignalOn => IsPressed;
+        public event Action SignalChanged;
 
         private readonly HashSet<Rigidbody2D> _bodies = new HashSet<Rigidbody2D>();
         private Vector3 _visualStart;
@@ -108,6 +114,7 @@ namespace Cloudfall.Puzzles
             if (silent) return;
             if (pressed) _onPressed?.Invoke();
             else _onReleased?.Invoke();
+            SignalChanged?.Invoke();
         }
     }
 }

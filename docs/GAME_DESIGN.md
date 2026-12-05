@@ -67,7 +67,7 @@ Each form is **weak to one element**. Touching it poofs Nim back to the last che
 | 🪨 Earth | 💧 Water (pools, rain, waterfalls) | *"Nim has turned to mud. Earth and Water don't mix!"* |
 | 💧 Water | 🔥 Fire (flames, lava, embers) | *"Nim has turned to steam. Water and Fire don't mix!"* |
 | 🔥 Fire | 🌬️ Air (gusts, updrafts, wind tunnels) | *"Nim's spark has been put out. Fire and Air don't mix!"* |
-| 🌬️ Air | none yet (to decide) | — |
+| 🌬️ Air | 🪨 Earth (crystal spikes, falling rocks) | *"Nim has been grounded. Air and Earth don't mix!"* (team decision) |
 | Falling | always | *"Nim forgot to jump. Watch your step!"* |
 
 This turns **switching forms (Q/E)** into the core puzzle skill: *which form do I need to be in right now?*
@@ -137,6 +137,6 @@ Each shrine releases a small spirit that follows Nim and shows the active power:
 3. ✅ Player controller scripts (movement, visuals, respawn): see [PLAYER_SETUP.md](PLAYER_SETUP.md)
 4. ⬜ Tilemap + Region 0–1 greybox
 5. ✅ Power system (`ElementPower`, `PlayerElements`, orbs) + Water and its puzzles: see [WATER_POWER.md](WATER_POWER.md)
-6. 🟡 Earth ✅ (see [EARTH_POWER.md](EARTH_POWER.md)), Fire ✅ (see [FIRE_POWER.md](FIRE_POWER.md)), Air ⬜ + their puzzles
+6. ✅ Earth, Fire, Air + their puzzles scripted: see [EARTH_POWER.md](EARTH_POWER.md), [FIRE_POWER.md](FIRE_POWER.md), [AIR_POWER.md](AIR_POWER.md)
 7. ⬜ Art pass, audio, UI, intro/ending
 8. ⬜ Polish, build, submit
