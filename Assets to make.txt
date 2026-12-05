@@ -5,7 +5,7 @@ fire char		n
 water char		n
 crumbly block		n
 swampy puddle		n
-pushable block/boulder		n
+pushable block/boulder		yes BEN A
 elemental gems/pickups		n
 terrain		n
 slope		n
