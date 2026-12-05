@@ -116,7 +116,7 @@ Each shrine releases a small spirit that follows Nim and shows the active power:
 2. 🟡 Unity project setup: repo layout ✅, Unity project to be created from the Universal 2D template
 3. ✅ Player controller scripts (movement, visuals, respawn): see [PLAYER_SETUP.md](PLAYER_SETUP.md)
 4. ⬜ Tilemap + Region 0–1 greybox
-5. ⬜ Power system (base `ElementPower` class) + Water
+5. ✅ Power system (`ElementPower`, `PlayerElements`, orbs) + Water and its puzzles: see [WATER_POWER.md](WATER_POWER.md)
 6. ⬜ Earth, Fire, Air + their puzzles
 7. ⬜ Art pass, audio, UI, intro/ending
 8. ⬜ Polish, build, submit

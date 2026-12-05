@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Cloudfall.Core;
 using UnityEngine;
 
 namespace Cloudfall.Player
@@ -48,6 +49,8 @@ namespace Cloudfall.Player
         private PlayerInputReader _input;
         private readonly List<Collider2D> _groundHits = new List<Collider2D>(4);
         private ContactFilter2D _groundFilter;
+        private IMovingGround _groundMover;   // moving platform we're standing on, if any
+        private Vector2 _lastPlatformVelocity;
 
         private float _coyoteTimer;
         private float _jumpBufferTimer;
@@ -109,16 +112,26 @@ namespace Cloudfall.Player
             }
 
             // ---- Horizontal: accelerate toward target speed ----
+            // Work in "run velocity" (relative to the platform under us) so moving
+            // platforms carry Nim without fighting the acceleration curve.
+            Vector2 platformVelocity = IsGrounded && _groundMover != null ? _groundMover.Velocity : Vector2.zero;
+            float runX = v.x - _lastPlatformVelocity.x;
+
             float moveX = InputLocked ? 0f : _input.MoveX;
             float targetX = moveX * s.maxRunSpeed;
             bool hasInput = Mathf.Abs(targetX) > 0.01f;
             float accel = hasInput
                 ? (IsGrounded ? s.groundAcceleration : s.airAcceleration)
                 : (IsGrounded ? s.groundDeceleration : s.airDeceleration);
-            if (hasInput && Mathf.Abs(v.x) > 0.01f && Mathf.Sign(targetX) != Mathf.Sign(v.x))
+            if (hasInput && Mathf.Abs(runX) > 0.01f && Mathf.Sign(targetX) != Mathf.Sign(runX))
                 accel *= s.turnMultiplier;
-            v.x = Mathf.MoveTowards(v.x, targetX, accel * dt);
+            runX = Mathf.MoveTowards(runX, targetX, accel * dt);
             if (hasInput) FacingDirection = targetX > 0f ? 1 : -1;
+
+            v.x = runX + platformVelocity.x;
+            // Stick to platforms moving down instead of bouncing off them.
+            if (IsGrounded && platformVelocity.y < 0f) v.y = Mathf.Min(v.y, platformVelocity.y);
+            _lastPlatformVelocity = platformVelocity;
 
             // ---- Jump (buffered + coyote, then air jumps) ----
             if (_jumpBufferTimer > 0f)
@@ -177,15 +190,22 @@ namespace Cloudfall.Player
 
         private bool CheckGround(float verticalVelocity)
         {
-            // Moving up = not grounded (prevents re-grounding on the frame we jump).
-            if (verticalVelocity > 0.01f || _bodyCollider == null) return false;
+            _groundMover = null;
+            if (_bodyCollider == null) return false;
+
+            // Moving up faster than the platform under us = not grounded
+            // (prevents re-grounding on the frame we jump, but allows rising lifts).
+            float riseAllowance = Mathf.Max(0.01f, _lastPlatformVelocity.y + 0.01f);
+            if (verticalVelocity > riseAllowance) return false;
 
             GetGroundProbe(out Vector2 center, out Vector2 size);
             _groundHits.Clear();
             Physics2D.OverlapBox(center, size, 0f, _groundFilter, _groundHits);
             foreach (Collider2D hit in _groundHits)
             {
-                if (hit.attachedRigidbody != _rb) return true; // ignore our own colliders
+                if (hit.attachedRigidbody == _rb) continue; // ignore our own colliders
+                _groundMover = hit.GetComponentInParent<IMovingGround>();
+                return true;
             }
             return false;
         }
@@ -205,6 +225,8 @@ namespace Cloudfall.Player
             _rb.position = position;
             transform.position = position;
             _rb.linearVelocity = Vector2.zero;
+            _lastPlatformVelocity = Vector2.zero;
+            _groundMover = null;
             _jumpBufferTimer = 0f;
             _coyoteTimer = 0f;
             _isJumping = false;
