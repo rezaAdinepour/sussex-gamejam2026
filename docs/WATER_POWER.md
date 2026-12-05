@@ -18,6 +18,8 @@ that reacts with the world.
 | `ElementPower` | Elements | Base class for all powers (cooldown, unlock, equip) |
 | `PlayerElements` | Elements | On the player: unlocked powers, equip, cycle, use |
 | `ElementOrb` | Elements | Shrine pickup that unlocks a power |
+| `ElementRules` | Elements | Which form is weak to which element (Ben's rules) |
+| `PlayerFormVisuals` | Elements | Tints Nim to show its current form |
 | `WaterPower` | Elements | Shoots `WaterBlob`s |
 | `WaterBlob` | Elements | The projectile, calls `IWaterReactive.OnWatered` on what it hits |
 | `IWaterReactive` | Elements | Interface: implement it to make anything react to water |
@@ -75,7 +77,8 @@ Give each stone a different *Start Progress* so they move out of sync. Nim rides
 ```
 Flame (BoxCollider2D, Flame)
  ├─ FlameSprite   ← in Lit Objects
- ├─ Blocker       (BoxCollider2D solid + Hazard)  ← in Lit Objects
+ ├─ Blocker       (BoxCollider2D solid)  ← in Lit Objects
+ ├─ Heat          (BoxCollider2D trigger + Hazard: Kind = Element, Element = Fire)  ← in Lit Objects, poofs Water-form Nim
  └─ Smoke         ← in Out Objects
 ```
 

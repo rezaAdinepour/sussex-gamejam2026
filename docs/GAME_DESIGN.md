@@ -30,7 +30,7 @@ Unity was chosen so the whole team can work in one engine (a teammate already us
 5. Nim's goal: **regain the four element powers** and become strong enough to rise back into the sky to its **cloud family**.
 6. Along the way Nim helps the world. Each region has fallen out of balance since the storm, and each regained power helps restore it.
 
-**Tone:** cosy, hopeful, no death screens. Falling into water or lava just puffs Nim back to the last checkpoint.
+**Tone:** cosy, hopeful, no game-over screens. Mistakes just poof Nim back to the last checkpoint with a short, gentle message (see 3.3).
 
 ---
 
@@ -58,7 +58,27 @@ Nim starts with only run and jump. Each region gives one power, and later region
 
 **Combos (later puzzles):** Water + Fire on lava = cooled stone platform • Fire + Air = updraft • Earth + Water = mud that sticks blocks • all four = the final storm.
 
-### 3.3 Controls (Input System; keyboard and gamepad)
+### 3.3 Element forms and weaknesses (Ben's idea)
+The power Nim has equipped is also its **form**: Nim's colour changes to match (water blue, earth green, fire orange, air white).
+Each form is **weak to one element**. Touching it poofs Nim back to the last checkpoint with one of Ben's messages:
+
+| Form | Weak to | Example message |
+|---|---|---|
+| 🪨 Earth | 💧 Water (pools, rain, waterfalls) | *"Nim has turned to mud. Earth and Water don't mix!"* |
+| 💧 Water | 🔥 Fire (flames, lava, embers) | *"Nim has turned to steam. Water and Fire don't mix!"* |
+| 🔥 Fire | 🌬️ Air (gusts, updrafts, wind tunnels) | *"Nim's spark has been put out. Fire and Air don't mix!"* |
+| 🌬️ Air | none yet (to decide) | — |
+| Falling | always | *"Nim forgot to jump. Watch your step!"* |
+
+This turns **switching forms (Q/E)** into the core puzzle skill: *which form do I need to be in right now?*
+- Walking through a waterfall? Don't be Earth. Use Water (or Fire) form.
+- A corridor of flames? Douse them from a distance with Water, then switch to Earth to walk through.
+- Riding an updraft? Switch away from Fire first.
+- Late puzzles chain switches mid-jump (e.g. shoot water as Water → switch to Earth to stomp → switch to Air to glide over a fire pit).
+
+Message lines are editable in a `DefeatMessages` asset. The originals are in [`Ben/GameJam26DeathMessage.txt`](../Ben/GameJam26DeathMessage.txt).
+
+### 3.4 Controls (Input System; keyboard and gamepad)
 | Action | Keyboard | Gamepad |
 |---|---|---|
 | Move | A / D or ← / → | Left stick / D-pad |
