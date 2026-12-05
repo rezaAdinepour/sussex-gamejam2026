@@ -17,7 +17,7 @@ namespace Cloudfall.Visuals
         public struct Zone
         {
             public string name;
-            [Tooltip("World X where this zone is fully in effect.")]
+            [Tooltip("World X (or Y when blending by height) where this zone starts.")]
             public float startX;
             public Color sky;
             public Color horizon;
@@ -34,6 +34,8 @@ namespace Cloudfall.Visuals
         [SerializeField] private Zone[] _zones;
         [Tooltip("Blend distance either side of each zone start (units).")]
         [SerializeField] private float _blend = 6f;
+        [Tooltip("Blend zones by height (vertical levels like the tower) instead of by X.")]
+        [SerializeField] private bool _useY;
 
         private void Start()
         {
@@ -48,7 +50,8 @@ namespace Cloudfall.Visuals
         private void LateUpdate()
         {
             if (_zones == null || _zones.Length == 0) return;
-            float x = _target != null ? _target.position.x : (_camera != null ? _camera.transform.position.x : 0f);
+            Vector3 p = _target != null ? _target.position : (_camera != null ? _camera.transform.position : Vector3.zero);
+            float x = _useY ? p.y : p.x;
 
             Zone z = _zones[0];
             Color sky = z.sky, horizon = z.horizon, light = z.light;

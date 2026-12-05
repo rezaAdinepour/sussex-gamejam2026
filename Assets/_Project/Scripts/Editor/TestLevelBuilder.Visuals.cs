@@ -17,6 +17,8 @@ namespace Cloudfall.EditorTools
     {
         private static Sprite _dirt, _grass, _hillFar, _hillMid, _hillNear, _clouds, _horizon, _tuft, _bush;
         private static Sprite[] _flowers;
+        private static Sprite _orb;
+        private static bool _dryDecor;
         private static Material _unlit;
         private static SpriteRenderer _horizonGlow;
 
@@ -99,7 +101,7 @@ namespace Cloudfall.EditorTools
 
         // ================================================================== Background
 
-        private static void BuildBackground(Transform cam)
+        private static void BuildBackground(Transform cam, bool tower = false)
         {
             var root = new GameObject("Background").transform;
             Vector3 c = cam.position;
@@ -120,6 +122,13 @@ namespace Cloudfall.EditorTools
             ParallaxStrip(root, cam, "Mountains", _hillFar, c.y - 4f, new Vector2(0.92f, 0.92f), Hex("b4d0da"), -90, true, 0f);
             ParallaxStrip(root, cam, "Hills", _hillMid, c.y - 5.5f, new Vector2(0.8f, 0.85f), Hex("9db99a"), -80, true, 0f);
             ParallaxStrip(root, cam, "Forest", _hillNear, c.y - 7f, new Vector2(0.6f, 0.75f), Hex("7f9b72"), -70, true, 0f);
+
+            if (!tower) return;
+            // Climbing: the hills sink away below and cloud banks drift past at different heights.
+            // A layer with factor f placed at c.y + D·(1−f) crosses the middle of the screen when the camera has risen D.
+            ParallaxStrip(root, cam, "CloudBankLow", _clouds, c.y + 12f * 0.4f, new Vector2(1f, 0.6f), new Color(1f, 1f, 1f, 0.85f), -85, false, 0.25f);
+            ParallaxStrip(root, cam, "CloudBankMid", _clouds, c.y + 24f * 0.4f + 1f, new Vector2(1f, 0.6f), new Color(1f, 0.97f, 0.95f, 0.85f), -85, false, -0.2f);
+            ParallaxStrip(root, cam, "CloudBankHigh", _clouds, c.y + 32f * 0.55f, new Vector2(1f, 0.45f), new Color(1f, 0.95f, 0.98f, 0.9f), -75, false, 0.35f);
         }
 
         private static void ParallaxStrip(Transform root, Transform cam, string name, Sprite sprite, float y,
@@ -177,16 +186,19 @@ namespace Cloudfall.EditorTools
             ps.GetComponent<ParticleSystemRenderer>().sharedMaterial = _unlit; // keep the asset reference in the scene
         }
 
-        private static void BuildAtmosphere(Camera cam, Light2D globalLight)
+        private static void BuildAtmosphere(Camera cam, Light2D globalLight,
+            (string, float, string, string, string, float)[] zones = null, bool useY = false, float blend = 6f)
         {
             var go = new GameObject("Atmosphere");
             var director = go.AddComponent<AtmosphereDirector>();
             SetRef(director, "_camera", cam);
             SetRef(director, "_globalLight", globalLight);
             SetRef(director, "_horizonGlow", _horizonGlow);
+            Set(director, "_useY", p => p.boolValue = useY);
+            Set(director, "_blend", p => p.floatValue = blend);
 
-            //            name       startX  sky       horizon   light     intensity
-            var zones = new (string, float, string, string, string, float)[]
+            //                  name       startX  sky       horizon   light     intensity
+            zones ??= new (string, float, string, string, string, float)[]
             {
                 ("Meadow",   0f,   "9fcfdf", "f1d492", "fff6e8", 1.00f),
                 ("Water",    15f,  "8cc6d9", "cdeaf0", "e8f6ff", 0.95f),
@@ -216,7 +228,7 @@ namespace Cloudfall.EditorTools
         {
             if (x1 - x0 < 2f) return;
             var rng = new System.Random(Mathf.RoundToInt(x0 * 73f + top * 31f));
-            bool fire = x0 >= 70f && x0 < 100f;
+            bool fire = _dryDecor || (x0 >= 70f && x0 < 100f);
             Color dry = Hex("c9b078");
 
             for (float x = x0 + 0.5f; x < x1 - 0.5f; x += 1f)
@@ -267,6 +279,7 @@ namespace Cloudfall.EditorTools
             _horizon = MakeTexSprite("bg_horizon", 16, 64, HorizonPixels(16, 64), new Vector2(0.5f, 0f), false, smooth: true);
             _tuft = MakeTexSprite("decor_tuft", 16, 16, TuftPixels(), new Vector2(0.5f, 0f), false);
             _bush = MakeTexSprite("decor_bush", 16, 16, BushPixels(), new Vector2(0.5f, 0f), false);
+            _orb = MakeTexSprite("orb", 16, 16, OrbPixels(), new Vector2(0.5f, 0.5f), false);
             _flowers = new[]
             {
                 MakeTexSprite("decor_flower_pink", 16, 16, FlowerPixels(Hex("f4a6b8")), new Vector2(0.5f, 0f), false),
@@ -442,6 +455,14 @@ namespace Cloudfall.EditorTools
             }
             return px;
         }
+
+        private static Color32[] OrbPixels() => FromArt(new[]
+        {
+            "................", "......####......", "....########....", "...##hh######...",
+            "..##hhh#######..", "..##hh########..", ".##############.", ".##############.",
+            ".##############.", ".#############s.", "..###########s..", "..##########ss..",
+            "...#######sss...", "....#ssssss.....", "......####......", "................",
+        }, ('#', Color.white), ('h', Color.white), ('s', new Color(0.8f, 0.82f, 0.88f)));
 
         private static Color32[] TuftPixels() => FromArt(new[]
         {

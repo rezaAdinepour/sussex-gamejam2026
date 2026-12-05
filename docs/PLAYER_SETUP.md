@@ -5,7 +5,11 @@ How to get Nim running and jumping in a greybox scene with the scripts in
 
 
 ## Quick start: one click
-In Unity choose **Cloudfall → Build Test Level** in the top menu bar. It creates `Assets/_Project/Scenes/TestLevel.unity`
+**Main game:** choose **Cloudfall → Build Tower Level (main game)**. It builds `Assets/_Project/Scenes/Tower.unity`
+(the 20×40 vertical climb from the team plan; see GAME_DESIGN 4.1) and adds it to Build Settings.
+Nim starts with no powers. Press ▶ Play.
+
+**Sandbox:** choose **Cloudfall → Build Test Level** in the top menu bar. It creates `Assets/_Project/Scenes/TestLevel.unity`
 with Nim, a follow camera, the respawn message UI and one example of every power and puzzle
 (Water → Earth → Fire → Air → finale runes). All four powers are unlocked. Press ▶ Play.
 

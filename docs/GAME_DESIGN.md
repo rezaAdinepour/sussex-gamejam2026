@@ -104,6 +104,28 @@ The world is one connected side-view journey, rising from the shore at sea level
 
 Map layout: see **[map/MAP_OVERVIEW.md](map/MAP_OVERVIEW.md)**.
 
+### 4.1 The Tower (team level plan, main game)
+The team's paper plan: one vertical level **20 blocks wide** (one 320 px screen) and **40 blocks tall**,
+with 16×16 px blocks. Every level combines the powers learned so far. Nim fell from the storm cloud
+and climbs back up to it. Built by **Cloudfall → Build Tower Level (main game)** (`Scenes/Tower.unity`).
+
+| Height (blocks) | Band | What happens |
+|---|---|---|
+| 40+ | Roof | The golden sky: Nim's cloud family and the ending |
+| 33–40 (7) | Level 4: The Storm Heart | Crystal spikes (Earth), wind (Air), 4 runes woken by each element, then an updraft through the storm hatch |
+| 30–33 (3) | Power 4: Air | Orb, then double jump over the lip |
+| 24–30 (6) | Level 3: Ember Steps | Light brazier A, cool the lava (Water), stomp a tunnel (Earth), light brazier B (Fire), then ride the updraft (not as Fire!) |
+| 21–24 (3) | Power 3: Fire | Orb, then burn the thorn wall |
+| 15–21 (6) | Level 2: The Muddy Tunnel | Swamp puddle (Earth form melts), stomp tunnel (Earth), vine ladder (Water) |
+| 12–15 (3) | Power 2: Earth | Orb, then a stone block on the plate opens the hatch |
+| 6–12 (6) | Level 1: Splash & Sprout | Douse the fire wall, fill the basin, ride the lift |
+| 3–6 (3) | Power 1: Water | Orb, then grow the vine past the lip |
+| 0–3 (3) | Tutorial | Move and jump |
+
+- Each band's exit is a gap in the floor above, alternating right and left, so the path zig-zags upward.
+- 5 hidden **cloud wisps** (collectibles), plus a title card for each area and an ending screen with the wisp count.
+- Each band has its own sky and light colour, and its own ambient particles (fireflies → leaves → dust → embers → wind → storm → sunset).
+
 ### Companion spirits (optional, from the concept art)
 Each shrine releases a small spirit that follows Nim and shows the active power: a **blue water wisp**, a **stone sprite**, a **sun spark**, and a **wind puff**. A **pink heart spirit** at Cloud Home represents the family.
 

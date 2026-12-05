@@ -92,7 +92,8 @@ namespace Cloudfall.EditorTools
 
         // ================================================================== Player, camera, UI
 
-        private static GameObject BuildPlayer(PlayerMovementSettings settings, PhysicsMaterial2D noFriction, int layer, Vector2 pos)
+        private static GameObject BuildPlayer(PlayerMovementSettings settings, PhysicsMaterial2D noFriction, int layer, Vector2 pos,
+            bool allPowers = true)
         {
             var go = new GameObject("Player") { layer = layer };
             go.transform.position = pos;
@@ -126,8 +127,8 @@ namespace Cloudfall.EditorTools
 
             Set(elements, "_startUnlocked", p =>
             {
-                p.arraySize = 4;
-                for (int i = 0; i < 4; i++) p.GetArrayElementAtIndex(i).enumValueIndex = i + 1; // Water..Air
+                p.arraySize = allPowers ? 4 : 0;
+                for (int i = 0; i < p.arraySize; i++) p.GetArrayElementAtIndex(i).enumValueIndex = i + 1; // Water..Air
             });
             return go;
         }
@@ -173,6 +174,39 @@ namespace Cloudfall.EditorTools
             var ui = panel.AddComponent<DefeatMessageUI>();
             TextMeshProUGUI text = UIText(panel.transform, "Text", "", 36f, TextAlignmentOptions.Center, Sand);
             SetRef(ui, "_text", text);
+
+            // Collectible counter (top right; hides itself when the level has no wisps).
+            var counter = canvasGo.AddComponent<WispCounterUI>();
+            SetRef(counter, "_text", UIText(canvasGo.transform, "WispCounter", "", 30f, TextAlignmentOptions.TopRight, Ink));
+
+            // Area title card ("Power 1 · Water").
+            GameObject title = Panel(canvasGo.transform, "AreaTitle", new Vector2(0.25f, 0.56f), new Vector2(0.75f, 0.74f),
+                new Color(0.17f, 0.18f, 0.27f, 0.55f));
+            title.AddComponent<CanvasGroup>();
+            var titleUi = title.AddComponent<AreaTitleUI>();
+            SetRef(titleUi, "_title", UIText(title.transform, "Title", "", 64f, TextAlignmentOptions.Top, Sand));
+            SetRef(titleUi, "_subtitle", UIText(title.transform, "Subtitle", "", 34f, TextAlignmentOptions.Bottom, Color.white));
+
+            // Ending card.
+            GameObject ending = Panel(canvasGo.transform, "Ending", Vector2.zero, Vector2.one, new Color(0.1f, 0.1f, 0.2f, 0.7f));
+            ending.AddComponent<CanvasGroup>();
+            var endingUi = ending.AddComponent<EndingUI>();
+            SetRef(endingUi, "_body", UIText(ending.transform, "Body", "", 80f, TextAlignmentOptions.Center, Sand));
+        }
+
+        private static GameObject Panel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
+        {
+            var panel = new GameObject(name, typeof(RectTransform));
+            panel.transform.SetParent(parent, false);
+            var rt = (RectTransform)panel.transform;
+            rt.anchorMin = anchorMin;
+            rt.anchorMax = anchorMax;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            var image = panel.AddComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
+            return panel;
         }
 
         // ================================================================== Level sections
@@ -575,14 +609,14 @@ namespace Cloudfall.EditorTools
             c.offset = offset;
         }
 
-        private static void Sign(float x, float y, string text)
+        private static void Sign(float x, float y, string text, float size = 4f)
         {
             var go = new GameObject("Sign");
             go.transform.SetParent(_level, false);
             go.transform.position = new Vector3(x, y, 0f);
             var t = go.AddComponent<TextMeshPro>();
             t.text = text;
-            t.fontSize = 4f;
+            t.fontSize = size;
             t.alignment = TextAlignmentOptions.Center;
             t.color = Ink;
             t.rectTransform.sizeDelta = new Vector2(16f, 4f);

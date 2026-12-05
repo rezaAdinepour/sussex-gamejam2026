@@ -19,6 +19,15 @@ namespace Cloudfall.Core
         [Tooltip("Multiplier for all screen shake (0 turns it off; good for an accessibility option).")]
         [SerializeField] private float _shakeScale = 1f;
 
+        [Header("Limits (e.g. the vertical tower)")]
+        [Tooltip("Keep the camera at a fixed X (the tower is exactly one screen wide).")]
+        [SerializeField] private bool _lockX;
+        [SerializeField] private float _lockedX;
+        [Tooltip("Clamp the camera's Y between Min Y and Max Y.")]
+        [SerializeField] private bool _clampY;
+        [SerializeField] private float _minY;
+        [SerializeField] private float _maxY = 100f;
+
         private PlayerController _player;
         private Vector3 _velocity;
         private Vector3 _basePosition;
@@ -76,9 +85,12 @@ namespace Cloudfall.Core
             transform.position = _basePosition + shake;
         }
 
-        private Vector3 Goal() => new Vector3(
-            _target.position.x + _offset.x + _look,
-            _target.position.y + _offset.y,
-            transform.position.z);
+        private Vector3 Goal()
+        {
+            float x = _lockX ? _lockedX : _target.position.x + _offset.x + _look;
+            float y = _target.position.y + _offset.y;
+            if (_clampY) y = Mathf.Clamp(y, _minY, Mathf.Max(_minY, _maxY));
+            return new Vector3(x, y, transform.position.z);
+        }
     }
 }

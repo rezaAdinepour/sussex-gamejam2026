@@ -37,6 +37,8 @@ A cosy 2D elemental adventure platformer for PC, made for the **Sussex Game Jam 
 - [x] Concept, story, map overview, palette
 - [x] Unity-ready repo layout (`.gitignore`, folders)
 - [x] Create Unity project (URP 2D) in repo root
+- [x] Main level: **Cloudfall → Build Tower Level** (20×40 vertical climb: tutorial, 4 power practices, 4 levels, ending)
+- [x] Effects and atmosphere (particles, lights, parallax, post-processing)
 - [x] One-click test level: **Cloudfall → Build Test Level** (see [PLAYER_SETUP.md](docs/PLAYER_SETUP.md))
 - [x] Player controller scripts (fluid movement, squash & stretch, cosy respawn)
 - [x] Element power system + 💧 Water (vines, basins, lifts, flames)
