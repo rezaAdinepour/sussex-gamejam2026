@@ -57,6 +57,7 @@ namespace Cloudfall.Puzzles
             ObjectToggle.SetAll(_activeObjects, active);
             ObjectToggle.SetAll(_inactiveObjects, !active);
             if (!fireEvents) return;
+            if (active) { Fx.Sparkle((Vector2)transform.position + Vector2.up * 0.8f, Fx.ElementColor(_element), 18); Fx.Shake(0.06f, 0.1f); }
             if (active) _onActivated?.Invoke();
             else _onDeactivated?.Invoke();
             SignalChanged?.Invoke();

@@ -78,6 +78,7 @@ namespace Cloudfall.Elements
         {
             _done = true;
             if (effect != null) Instantiate(effect, transform.position, Quaternion.identity);
+            Fx.Embers(transform.position, 6);
             Destroy(gameObject);
         }
 

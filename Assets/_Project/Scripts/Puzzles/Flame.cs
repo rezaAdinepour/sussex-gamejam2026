@@ -92,6 +92,8 @@ namespace Cloudfall.Puzzles
             else if (_burnRoutine != null) { StopCoroutine(_burnRoutine); _burnRoutine = null; }
 
             if (!fireEvents) return;
+            if (lit) Fx.Embers(transform.position + Vector3.up * 0.6f, 14);
+            else Fx.Steam(transform.position + Vector3.up * 0.6f);
             if (lit) _onIgnited?.Invoke();
             else _onDoused?.Invoke();
             SignalChanged?.Invoke();

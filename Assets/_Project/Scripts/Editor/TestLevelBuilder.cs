@@ -5,6 +5,7 @@ using Cloudfall.Elements;
 using Cloudfall.Player;
 using Cloudfall.Puzzles;
 using Cloudfall.UI;
+using Cloudfall.Visuals;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -22,7 +23,7 @@ namespace Cloudfall.EditorTools
     /// All four powers are unlocked from the start for testing (Q/E switches form).
     /// Safe to run again: it rebuilds the scene from scratch.
     /// </summary>
-    public static class TestLevelBuilder
+    public static partial class TestLevelBuilder
     {
         private const string Root = "Assets/_Project";
         private const string GeneratedDir = Root + "/Art/Sprites/Generated";
@@ -57,6 +58,8 @@ namespace Cloudfall.EditorTools
             _groundLayer = EnsureLayer("Ground");
             int playerLayer = EnsureLayer("Player");
             MakeSprites();
+            MakeArtSprites();
+            MakeUnlitMaterial();
             PlayerMovementSettings settings = MakeMovementSettings();
             PhysicsMaterial2D noFriction = MakeNoFrictionMaterial();
 
@@ -64,8 +67,10 @@ namespace Cloudfall.EditorTools
             _level = new GameObject("Level").transform;
 
             GameObject player = BuildPlayer(settings, noFriction, playerLayer, new Vector2(2f, 0.05f));
-            BuildCamera(player.transform);
-            BuildGlobalLight();
+            Camera cam = BuildCamera(player.transform);
+            var globalLight = BuildGlobalLight();
+            BuildPostProcessing(cam);
+            BuildBackground(cam.transform);
             BuildUI();
 
             BuildStart();
@@ -75,6 +80,9 @@ namespace Cloudfall.EditorTools
             BuildAir();
             BuildFinale();
             BuildFallZone();
+
+            BuildAmbience();
+            BuildAtmosphere(cam, globalLight);
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -113,6 +121,9 @@ namespace Cloudfall.EditorTools
             go.AddComponent<FirePower>();
             go.AddComponent<AirPower>();
 
+            var fx = go.AddComponent<PlayerFx>();
+            SetRef(fx, "_glow", PointLight(go.transform, new Vector2(0f, 0.5f), Color.white, 0.45f, 3.5f, false));
+
             Set(elements, "_startUnlocked", p =>
             {
                 p.arraySize = 4;
@@ -121,7 +132,7 @@ namespace Cloudfall.EditorTools
             return go;
         }
 
-        private static void BuildCamera(Transform target)
+        private static Camera BuildCamera(Transform target)
         {
             var go = new GameObject("Main Camera") { tag = "MainCamera" };
             go.transform.position = new Vector3(target.position.x, target.position.y + 1.5f, -10f);
@@ -133,27 +144,7 @@ namespace Cloudfall.EditorTools
             go.AddComponent<AudioListener>();
             var follow = go.AddComponent<CameraFollow>();
             SetRef(follow, "_target", target);
-        }
-
-        private static void BuildGlobalLight()
-        {
-            // URP 2D needs a light or Lit sprites render dark. Added by reflection so this file
-            // compiles even if the URP package is missing.
-            Type lightType = Type.GetType("UnityEngine.Rendering.Universal.Light2D, Unity.RenderPipelines.Universal.Runtime");
-            if (lightType == null)
-            {
-                Debug.LogWarning("URP Light2D not found. Add a Global Light 2D manually if sprites look dark.");
-                return;
-            }
-            var go = new GameObject("Global Light 2D");
-            Component light = go.AddComponent(lightType);
-            var so = new SerializedObject(light);
-            SerializedProperty type = so.FindProperty("m_LightType");
-            if (type != null)
-            {
-                type.intValue = 4; // Light2D.LightType.Global
-                so.ApplyModifiedPropertiesWithoutUndo();
-            }
+            return cam;
         }
 
         private static void BuildUI()
@@ -277,7 +268,7 @@ namespace Cloudfall.EditorTools
             }
 
             // Lava you cool with water.
-            Ground(76f, 82f, -1f);
+            Ground(76f, 82f, -1f, decorate: false);
             Sign(79f, 4f, "WATER form: cool the lava\ninto stone to cross");
             for (int i = 0; i < 6; i++) BuildLavaTile(new Vector2(76.5f + i, -0.5f));
 
@@ -331,6 +322,7 @@ namespace Cloudfall.EditorTools
                 Visual(spikes.transform, "Sprite", new Vector2(0f, 0.3f), new Vector2(0.8f, 0.6f), Crystal);
                 Trigger(spikes, new Vector2(0.9f, 0.6f), new Vector2(0f, 0.3f));
                 AddHazard(spikes, KindElement, ElEarth, false);
+                PointLight(spikes.transform, new Vector2(0f, 0.4f), Crystal, 0.9f, 1.8f, true);
             }
             Sign(135f, 16f, "Wind gusts are AIR (bad for Fire form).\nCrystal spikes are EARTH (bad for Air form).");
         }
@@ -354,7 +346,8 @@ namespace Cloudfall.EditorTools
                 GameObject on = Visual(rune.transform, "Active", new Vector2(0f, 0.8f), new Vector2(0.8f, 1.6f), colors[i], null, 1);
                 var sw = rune.AddComponent<ElementSwitch>();
                 Set(sw, "_element", p => p.enumValueIndex = elements[i]);
-                SetRefs(sw, "_activeObjects", on);
+                GameObject glow = PointLight(rune.transform, new Vector2(0f, 0.9f), colors[i], 1.2f, 3f, true).gameObject;
+                SetRefs(sw, "_activeObjects", on, glow);
                 SetRefs(sw, "_inactiveObjects", off);
                 runes[i] = sw;
             }
@@ -367,7 +360,10 @@ namespace Cloudfall.EditorTools
             SetRefs(puzzleLock, "_linkedPlatforms", door.GetComponent<MovingPlatform>());
 
             // The cloud family waiting at the end.
-            Visual(_level, "CloudFamily", new Vector2(157f, 13f), new Vector2(4f, 2f), Cloud);
+            GameObject family = Visual(_level, "CloudFamily", new Vector2(157f, 13f), new Vector2(4f, 2f), Cloud);
+            PointLight(_level, new Vector2(157f, 13f), new Color(1f, 0.95f, 0.85f), 1f, 7f, true);
+            family.GetComponent<SpriteRenderer>().sprite = _clouds;
+            family.transform.localScale = new Vector3(0.5f, 0.6f, 1f);
             Sign(157f, 16f, "THE END (for now)\nNim reunites with its cloud family!");
             Box("RightWall", new Vector2(162.5f, 20f), new Vector2(1f, 20f), Rock);
         }
@@ -396,6 +392,8 @@ namespace Cloudfall.EditorTools
                 blocker ? new Vector2(0.8f, 1.6f) : new Vector2(0.6f, 0.7f), FireCol, null, 2);
 
             var lit = new System.Collections.Generic.List<GameObject> { flameSprite };
+            lit.Add(PointLight(go.transform, new Vector2(0f, 1f), new Color(1f, 0.62f, 0.3f),
+                blocker ? 1.3f : 1.1f, blocker ? 5f : 4f, true).gameObject);
             if (blocker)
             {
                 var block = new GameObject("Blocker");
@@ -431,6 +429,7 @@ namespace Cloudfall.EditorTools
             Visual(hot.transform, "Lava", Vector2.zero, Vector2.one, FireCol);
             Trigger(hot, Vector2.one, Vector2.zero);
             AddHazard(hot, KindElement, ElFire, true);
+            PointLight(hot.transform, new Vector2(0f, 0.6f), new Color(1f, 0.5f, 0.2f), 0.9f, 2.2f, true);
 
             var cool = new GameObject("Cool") { layer = _groundLayer };
             cool.transform.SetParent(go.transform, false);
@@ -503,6 +502,7 @@ namespace Cloudfall.EditorTools
             go.transform.position = new Vector2(x, groundY);
             Trigger(go, new Vector2(1f, 2f), new Vector2(0f, 1f));
             Visual(go.transform, "Flag", new Vector2(0f, 0.6f), new Vector2(0.15f, 1.2f), Sand);
+            PointLight(go.transform, new Vector2(0f, 1.2f), Sand, 0.6f, 1.8f, true);
             go.AddComponent<Cloudfall.Core.Checkpoint>();
         }
 
@@ -517,10 +517,28 @@ namespace Cloudfall.EditorTools
         // ================================================================== Primitives
 
         /// <summary>Solid ground from <paramref name="bottom"/> up to <paramref name="top"/>, with a grass strip.</summary>
-        private static void Ground(float x0, float x1, float top, float bottom = -8f)
+        private static void Ground(float x0, float x1, float top, float bottom = -8f, bool decorate = true)
         {
-            GameObject g = Box("Ground", new Vector2((x0 + x1) * 0.5f, (top + bottom) * 0.5f), new Vector2(x1 - x0, top - bottom), EarthCol);
-            Visual(g.transform, "Grass", new Vector2(0f, (top - bottom) * 0.5f - 0.15f), new Vector2(x1 - x0, 0.3f), Nature, null, 1);
+            var size = new Vector2(x1 - x0, top - bottom);
+            GameObject g = Box("Ground", new Vector2((x0 + x1) * 0.5f, (top + bottom) * 0.5f), size, EarthCol);
+
+            // Swap the flat box for tiled dirt with a grassy fringe poking 3 px above the surface.
+            var dirt = g.transform.Find("Sprite").GetComponent<SpriteRenderer>();
+            dirt.transform.localScale = Vector3.one;
+            dirt.color = Color.white;
+            dirt.sprite = _dirt;
+            dirt.drawMode = SpriteDrawMode.Tiled;
+            dirt.size = size;
+
+            var grass = new GameObject("Grass").AddComponent<SpriteRenderer>();
+            grass.transform.SetParent(g.transform, false);
+            grass.transform.localPosition = new Vector3(0f, size.y * 0.5f + 3f / 16f - 0.25f, 0f);
+            grass.sprite = _grass;
+            grass.drawMode = SpriteDrawMode.Tiled;
+            grass.size = new Vector2(size.x, 0.5f);
+            grass.sortingOrder = 1;
+
+            if (decorate) Decorate(x0, x1, top);
         }
 
         /// <summary>A coloured rectangle with a solid BoxCollider2D on the Ground layer.</summary>

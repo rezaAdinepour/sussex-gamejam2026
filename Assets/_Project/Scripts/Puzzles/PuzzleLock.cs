@@ -88,6 +88,7 @@ namespace Cloudfall.Puzzles
                 foreach (WindGust w in _windsToCalm) if (w != null) w.SetEnabled(!open);
 
             if (silent) return;
+            if (open) Fx.Shake(0.12f, 0.35f);
             if (open) _onOpened?.Invoke();
             else _onClosed?.Invoke();
         }

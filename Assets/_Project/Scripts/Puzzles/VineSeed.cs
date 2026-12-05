@@ -60,6 +60,7 @@ namespace Cloudfall.Puzzles
                 if (part == null) continue;
                 part.SetActive(true);
                 StartCoroutine(Pop(part.transform));
+                Fx.Leaves(part.transform.position, 4);
                 yield return new WaitForSeconds(_growInterval);
             }
             _onGrown?.Invoke();

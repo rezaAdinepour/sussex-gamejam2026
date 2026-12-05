@@ -81,3 +81,15 @@ Select the Player to see the ground-probe gizmo (green = grounded).
 - `FallSpeedOverride` → Air glide
 - `AddVelocity(...)` → updrafts, gusts, bounce
 - `InputLocked`, `Teleport(...)`, and the `Jumped` / `Landed` events
+
+## Effects and atmosphere (game feel)
+The test level also shows the effects layer. It's all code, with no art needed:
+- **`Fx`** (`Scripts/Core/Fx.cs`): one-line particle effects (`Fx.Dust`, `Fx.Splash`, `Fx.Steam`, `Fx.Embers`, `Fx.Rubble`,
+  `Fx.Sparkle`, `Fx.Poof`, `Fx.Wind`) and screen shake (`Fx.Shake(0.2f)`). Puzzles already call them when they react.
+- **`PlayerFx`**: Nim's dust, glide wisps, dash streaks, stomp shake, form-change poof, and a glow tinted to the current form.
+- **`LightFlicker`**: soft flicker for URP Light 2D (flames, lava, crystals, runes).
+- **`ParallaxLayer`**: background layers that scroll slower than the level, for depth.
+- **`AtmosphereDirector`**: blends the sky, horizon glow and global light per region (meadow → water → earth → fire → air → storm).
+- Post-processing: a Global Volume with bloom, vignette and colour adjustments (`Assets/_Project/Rendering/TestLevelVolume.asset`).
+
+When Ben's art arrives, replace the generated sprites in `Art/Sprites/Generated` and keep all the components.

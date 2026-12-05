@@ -33,6 +33,7 @@ namespace Cloudfall.Core
             if (!_activated)
             {
                 _activated = true;
+                Fx.Sparkle((Vector2)transform.position + Vector2.up, Fx.SandColor, 16);
                 if (_renderer != null && _activeSprite != null) _renderer.sprite = _activeSprite;
             }
         }

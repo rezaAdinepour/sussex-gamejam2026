@@ -1,3 +1,4 @@
+using Cloudfall.Core;
 using System.Collections;
 using Cloudfall.Elements;
 using UnityEngine;
@@ -51,6 +52,7 @@ namespace Cloudfall.Puzzles
         {
             IsBurning = true;
             if (_burnEffect != null) Instantiate(_burnEffect, transform.position, Quaternion.identity);
+            Fx.Embers(transform.position, 10);
 
             float t = 0f;
             while (t < _burnTime)
@@ -62,6 +64,7 @@ namespace Cloudfall.Puzzles
             }
 
             Spread();
+            Fx.Poof(transform.position, new Color(0.3f, 0.26f, 0.24f), 8);
             SetPresent(false);
             IsBurning = false;
             IsGone = true;

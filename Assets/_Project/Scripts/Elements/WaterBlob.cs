@@ -1,3 +1,4 @@
+using Cloudfall.Core;
 using UnityEngine;
 
 namespace Cloudfall.Elements
@@ -69,6 +70,7 @@ namespace Cloudfall.Elements
         {
             _done = true;
             if (_splashEffect != null) Instantiate(_splashEffect, transform.position, Quaternion.identity);
+            Fx.Splash(transform.position, 6);
             Destroy(gameObject);
         }
 

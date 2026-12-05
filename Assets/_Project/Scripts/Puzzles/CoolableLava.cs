@@ -79,6 +79,8 @@ namespace Cloudfall.Puzzles
             ObjectToggle.SetAll(_hotObjects, !cool);
             ObjectToggle.SetAll(_coolObjects, cool);
             if (!fireEvents) return;
+            if (cool) Fx.Steam(transform.position, 8);
+            else Fx.Embers(transform.position, 6);
             if (cool) _onCooled?.Invoke();
             else _onReheated?.Invoke();
         }

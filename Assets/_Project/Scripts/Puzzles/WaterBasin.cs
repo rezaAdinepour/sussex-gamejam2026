@@ -86,6 +86,7 @@ namespace Cloudfall.Puzzles
             if (!_wasFull && IsFull)
             {
                 _wasFull = true;
+                Fx.Sparkle((Vector2)transform.position + Vector2.up, Fx.WaterColor, 14);
                 _onFilled?.Invoke();
             }
             else if (_wasFull && _fill <= 0f)

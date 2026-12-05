@@ -1,3 +1,4 @@
+using Cloudfall.Core;
 using System.Collections;
 using Cloudfall.Elements;
 using UnityEngine;
@@ -61,6 +62,7 @@ namespace Cloudfall.Puzzles
             IsBroken = true;
             SetSolid(false);
             if (_breakEffect != null) Instantiate(_breakEffect, transform.position, Quaternion.identity);
+            Fx.Rubble(transform.position, null, 10);
             _onBroken?.Invoke();
             if (_regrowAfter > 0f) StartCoroutine(RegrowRoutine());
         }

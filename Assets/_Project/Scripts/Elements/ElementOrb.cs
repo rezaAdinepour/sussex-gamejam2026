@@ -1,3 +1,4 @@
+using Cloudfall.Core;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -47,6 +48,8 @@ namespace Cloudfall.Elements
 
             elements.Unlock(_element);
             if (_collectEffect != null) Instantiate(_collectEffect, transform.position, Quaternion.identity);
+            Fx.Sparkle(transform.position, Fx.ElementColor(_element), 30, 5f);
+            Fx.Shake(0.15f, 0.25f);
             _onCollected?.Invoke();
             gameObject.SetActive(false);
         }
