@@ -1,0 +1,19 @@
+For when the earth character meets water;
+CharName has turned to mud. Earth and Water don't mix!
+CharName has melted into sludge. Earth and Water don’t mix!
+CharName has been washed away. Earth and Water don’t mix!
+
+For when the water character meets fire:
+CharName has turned to steam. Water and Fire don’t mix!
+CharName has boiled away. Water and Fire don’t mix!
+CharName has been evaporated. Water and Fire don’t mix!
+
+For when the fire character meets air:
+CharName has been blown away. Fire and Air don’t mix!
+CharName has been extinguished. Fire and Air don’t mix!
+CharName’s spark has been put out. Fire and Air don’t mix!
+
+For when the character fails a jump (optional):
+CharName found a deep, dark hole. Watch your step!
+CharName forgot to jump. Watch your step!
+CharName succumbed to gravity. Watch your step!
