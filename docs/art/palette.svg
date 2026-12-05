@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 120" width="720" height="120" font-family="monospace" font-size="11">
+  <rect width="720" height="120" fill="#2b2f45"/>
+  <g>
+    <rect x="10"  y="10" width="80" height="70" fill="#73b4ca"/><text x="50"  y="98" fill="#eef3f8" text-anchor="middle">#73b4ca</text><text x="50"  y="112" fill="#a9d6e3" text-anchor="middle">Water ★</text>
+    <rect x="100" y="10" width="80" height="70" fill="#a2b18a"/><text x="140" y="98" fill="#eef3f8" text-anchor="middle">#a2b18a</text><text x="140" y="112" fill="#a9d6e3" text-anchor="middle">Nature ★</text>
+    <rect x="190" y="10" width="80" height="70" fill="#f1d492"/><text x="230" y="98" fill="#eef3f8" text-anchor="middle">#f1d492</text><text x="230" y="112" fill="#a9d6e3" text-anchor="middle">Sand/Light ★</text>
+    <rect x="280" y="10" width="80" height="70" fill="#f08a3c"/><text x="320" y="98" fill="#eef3f8" text-anchor="middle">#f08a3c</text><text x="320" y="112" fill="#a9d6e3" text-anchor="middle">Fire</text>
+    <rect x="370" y="10" width="80" height="70" fill="#8a6f5a"/><text x="410" y="98" fill="#eef3f8" text-anchor="middle">#8a6f5a</text><text x="410" y="112" fill="#a9d6e3" text-anchor="middle">Earth</text>
+    <rect x="460" y="10" width="80" height="70" fill="#eef3f8"/><text x="500" y="98" fill="#eef3f8" text-anchor="middle">#eef3f8</text><text x="500" y="112" fill="#a9d6e3" text-anchor="middle">Air/Cloud</text>
+    <rect x="550" y="10" width="80" height="70" fill="#a77fd6"/><text x="590" y="98" fill="#eef3f8" text-anchor="middle">#a77fd6</text><text x="590" y="112" fill="#a9d6e3" text-anchor="middle">Crystal</text>
+    <rect x="640" y="10" width="70" height="70" fill="#3b4a8c"/><text x="675" y="98" fill="#eef3f8" text-anchor="middle">#3b4a8c</text><text x="675" y="112" fill="#a9d6e3" text-anchor="middle">Night</text>
+  </g>
+</svg>

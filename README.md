@@ -1,28 +1,38 @@
-# Lantern Trail 🏮 (working title)
+# Cloudfall ☁️ (working title)
 
-A cosy, single-player pixel-art adventure for PC — made for the **Sussex Game Jam 2026**.
+A cosy 2D elemental adventure platformer for PC, made for the **Sussex Game Jam 2026**.
 
-Walk from your meadow home to the Great Blossom Tree at the summit, solving gentle
-elemental challenges on the way: 💧 water, 🔥 fire, 🪨 earth and 🌬️ wind.
+> A child born from a fallen storm-cloud fragment journeys across a magical world to regain
+> **Water, Earth, Fire and Air**, restore balance to nature, and reunite with the cloud it came from.
+
+![Concept art](docs/art/concept_world.jpg)
+
+## World map (draft)
 
 ![Map overview](docs/map/overview_map.svg)
 
 ## Tech
 
-- **Engine:** [Godot 4](https://godotengine.org/) (4.3+)
-- **Language:** GDScript
-- **Art:** 16×16 pixel tiles, 320×180 base resolution
+| | |
+|---|---|
+| Engine | **Unity 6 LTS** (6000.0.x), Universal 2D (URP) template |
+| Language | C# |
+| Art | 16×16 pixel art, PPU 16, 320×180 reference resolution |
+| Packages | Tilemap + Tilemap Extras, 2D Pixel Perfect, Input System, Cinemachine |
 
 ## Docs
 
-- [Game design draft](docs/GAME_DESIGN.md)
-- [Map overview](docs/map/MAP_OVERVIEW.md)
+- [Game design document](docs/GAME_DESIGN.md): story, mechanics, powers, regions, scope
+- [Map overview](docs/map/MAP_OVERVIEW.md): world layout and tile legend
+- [Art direction](docs/art/ART_DIRECTION.md): palette and pixel import rules
+- [Project structure](docs/PROJECT_STRUCTURE.md): Unity folders, naming, git rules for the team
 
 ## Status
 
-- [x] Choose engine / language
-- [x] Map overview draft
-- [ ] Godot project skeleton
-- [ ] Player movement
-- [ ] Zone challenges
-- [ ] Art, audio, export
+- [x] Concept, story, map overview, palette
+- [x] Unity-ready repo layout (`.gitignore`, folders)
+- [ ] Create Unity project (URP 2D) in repo root
+- [ ] Player controller (fluid movement)
+- [ ] Element power system + puzzles
+- [ ] Art, audio, UI, intro and ending
+- [ ] Build and submit

@@ -1,56 +1,122 @@
-# Game Design Draft (v0.1)
+# Game Design Document (v0.2)
 
-> Working title: **Lantern Trail** — a cosy, single-player, top-down pixel-art adventure for PC.
+> **Working title: _Cloudfall_**
+> A cosy 2D elemental adventure platformer. A child born from a fallen storm-cloud fragment
+> journeys across a magical world to regain Water, Earth, Fire and Air, restore balance to nature,
+> and reunite with the cloud it came from.
 
-## 1. Technology choice
+---
 
-| Option | Language | Verdict |
+## 1. Technology
+
+| | |
+|---|---|
+| Engine | **Unity 6 LTS** (6000.0.x), *Universal 2D* (URP) template |
+| Language | **C#** |
+| Key packages | 2D Tilemap + Tilemap Extras (Rule Tiles), 2D Pixel Perfect (URP), Input System, Cinemachine, 2D Animation |
+| Platform | Windows PC (Web build optional for itch.io) |
+| Version control | Git + GitHub (Unity `.gitignore`, YAML scenes) |
+
+Unity was chosen so the whole team can work in one engine (a teammate already uses Unity).
+
+---
+
+## 2. Story
+
+1. **A storm rages** over the sky kingdom of the clouds.
+2. **Lightning strikes** the Cloud Family.
+3. A small **fragment splits off and falls**, and loses all its elemental powers on the way down.
+4. It lands in a crater on the shore and becomes **Nim**, a small cloud child (our player).
+5. Nim's goal: **regain the four element powers** and become strong enough to rise back into the sky to its **cloud family**.
+6. Along the way Nim helps the world. Each region has fallen out of balance since the storm, and each regained power helps restore it.
+
+**Tone:** cosy, hopeful, no death screens. Falling into water or lava just puffs Nim back to the last checkpoint.
+
+---
+
+## 3. Core gameplay
+
+**Genre:** exploration platformer with environmental puzzles.
+
+### 3.1 Fluid movement (the main feel target)
+- Acceleration and deceleration curves (not instant start and stop)
+- **Variable jump height** (release jump early = short hop)
+- **Coyote time** (~0.1 s) and **jump buffering** (~0.1 s)
+- Gentle apex hang (lower gravity at the top of a jump), faster fall
+- Squash and stretch on jump and land, dust puffs
+- Camera: Cinemachine follow with look-ahead and soft dead zone
+
+### 3.2 Element powers
+Nim starts with only run and jump. Each region gives one power, and later regions use all the powers collected so far.
+
+| Power | How it's earned | What it does | Puzzle uses |
+|---|---|---|---|
+| 💧 **Water**: *Splash* | Tide Pools shrine | Shoots a water blob | Grow seed pods into **vine ladders**, fill basins to **raise floating platforms**, douse fires |
+| 🪨 **Earth**: *Stone* | Crystal Hollow shrine | Ground-pound and summon one stone block | **Break cracked blocks**, hold down **pressure plates**, block-as-platform |
+| 🔥 **Fire**: *Ember* | Ember Peak shrine | Throw a spark | **Burn thorn vines**, **light braziers** (open doors), heat air into **updrafts** |
+| 🌬️ **Air**: *Gust* | Skyroot Isle shrine | Double jump, glide, push | Ride **updrafts**, spin **windmills**, push objects from a distance |
+
+**Combos (later puzzles):** Water + Fire on lava = cooled stone platform • Fire + Air = updraft • Earth + Water = mud that sticks blocks • all four = the final storm.
+
+### 3.3 Controls (Input System; keyboard and gamepad)
+| Action | Keyboard | Gamepad |
 |---|---|---|
-| **Godot 4** | **GDScript** (Python-like) | **✅ Chosen** |
-| Unity | C# | Heavy for a jam, slow iteration, licensing noise |
-| Pygame | Python | No editor, no tilemap tools, you build everything yourself |
-| LÖVE2D | Lua | Lightweight but no built-in editor / tilemaps |
+| Move | A / D or ← / → | Left stick / D-pad |
+| Jump | Space | A / Cross |
+| Use power | J | X / Square |
+| Cycle power | Q / E | LB / RB |
+| Interact | W / ↑ | Y / Triangle |
 
-**Why Godot 4 + GDScript**
+---
 
-- **Free & tiny** (~100 MB, no account, no license fees) — install and go.
-- **GDScript is easy** — reads like Python, fast to learn mid-jam.
-- **Built for 2D pixel art** — TileMap/TileSet editor, pixel-perfect camera, nearest-neighbour filtering, `AnimatedSprite2D`.
-- **One-click export** to Windows `.exe` (and Web, so judges can play in the browser on itch.io).
-- **Git friendly** — scenes and resources are plain-text files.
+## 4. World and progression
 
-Target settings: Godot **4.3+**, base resolution **320×180** scaled ×4 to 1280×720, tiles **16×16 px**.
+The world is one connected side-view journey, rising from the shore at sea level back up to the clouds.
 
-## 2. Concept
+| # | Region | Theme | Challenge to earn power | Puzzles using power | Gate to next region |
+|---|---|---|---|---|---|
+| 0 | **Crash Site Shore** | stormy beach, crater | Tutorial: run, jump, wall-hop | none | walk east to the sea |
+| 1 | **Tide Pools** 💧 | calm sea, stepping stones | Platform across moving stones to the sea shrine | Fill basin to raise a platform | Grow a vine up the cliff into Crystal Hollow |
+| 2 | **Crystal Hollow** 🪨 | purple crystals, cosy house | Use Water vines to climb into the crystal shrine | Smash cracked walls, stone block on pressure plate | Cracked wall opens the tunnel to Ember Peak |
+| 3 | **Ember Peak** 🔥 | volcano, sunset, fire temple | Cool the lava with Water and stomp through with Earth to reach the shrine | Burn thorns, light 2 braziers | Lit braziers heat the air into an updraft to the floating island |
+| 4 | **Skyroot Isle** 🌬️ | floating island, great tree, waterfall | Climb the great tree to the shrine in its canopy | Glide gaps, ride updrafts | Gust-powered rise into the clouds |
+| 5 | **Cloud Home** ☁️ | night sky, moon, cloud family | Final puzzle combining all 4 elements to calm the storm | — | **Ending:** reunite with the family |
 
-You play a small traveller carrying a lantern. Starting from a quiet meadow home,
-you walk across a hand-made world to reach the **Great Blossom Tree** at the summit.
-Along the way, each region has a gentle elemental challenge — no combat, no game over,
-just small puzzles and cosy moments.
+Map layout: see **[map/MAP_OVERVIEW.md](map/MAP_OVERVIEW.md)**.
 
-**Pillars:** cosy • explore • gentle puzzles • short (10–15 min playthrough)
+### Companion spirits (optional, from the concept art)
+Each shrine releases a small spirit that follows Nim and shows the active power: a **blue water wisp**, a **stone sprite**, a **sun spark**, and a **wind puff**. A **pink heart spirit** at Cloud Home represents the family.
 
-## 3. The journey (zones in order)
+---
 
-| # | Zone | Element | Challenge (draft) | Reward / new ability |
-|---|---|---|---|---|
-| 0 | Meadow Home | — | Tutorial: walk, talk, pick up items | Lantern |
-| 1 | Whisper River | 💧 Water | Cross the river using stepping stones that rise/sink in a rhythm | Watering can |
-| 2 | Ember Woods | 🔥 Fire | Small fires block the path — fill the watering can and put them out | Warm scarf |
-| 3 | Boulder Pass | 🪨 Earth | Push boulders (sokoban-style) to clear the mountain trail | Kite |
-| 4 | Windy Cliffs | 🌬️ Wind | Cross the rope bridge, timing your steps between wind gusts | — |
-| 5 | Summit | ✨ Goal | Light the Great Blossom Tree with your lantern → ending | The end 🌸 |
+## 5. Art and audio
+- 16×16 pixel art, PPU 16, point filtering. See **[art/ART_DIRECTION.md](art/ART_DIRECTION.md)** for palette and rules.
+- Audio: soft lo-fi or acoustic loop per region. Element SFX: splash, thud, crackle, whoosh.
 
-Each zone's reward is used to solve the next zone, so the world reads as one connected trip.
+---
 
-## 4. Map
+## 6. Jam scope
 
-See **[map/MAP_OVERVIEW.md](map/MAP_OVERVIEW.md)** for the first overview of the world map.
+**Must have (MVP)**
+- Player controller with the fluid movement above
+- 4 powers, each with at least 1 puzzle
+- 6 short regions (1–2 screens each), checkpoints
+- Title screen + ending scene
 
-## 5. Next steps
+**Nice to have**
+- Companion spirits, power combos, collectibles (dew drops), parallax backgrounds, story intro cutscene
 
-1. Set up the Godot 4 project skeleton (folders, player scene, camera).
-2. Player movement (4-direction, grid-free) + placeholder sprite.
-3. Build the map as a TileMap from the overview.
-4. Implement the challenges one zone at a time.
-5. Art pass, music & SFX, title screen, export.
+**Cut if late**
+- Gamepad remapping, save system, extra puzzles
+
+---
+
+## 7. Production plan (step by step)
+1. ✅ Concept, story, map overview
+2. ⬜ Unity project setup (URP 2D, pixel perfect camera, folder structure)
+3. ⬜ Player controller (movement feel first!)
+4. ⬜ Tilemap + Region 0–1 greybox
+5. ⬜ Power system (base `ElementPower` class) + Water
+6. ⬜ Earth, Fire, Air + their puzzles
+7. ⬜ Art pass, audio, UI, intro/ending
+8. ⬜ Polish, build, submit
