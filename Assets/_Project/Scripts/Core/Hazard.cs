@@ -31,6 +31,10 @@ namespace Cloudfall.Core
         public HazardKind Kind => _kind;
         public ElementType Element => _element;
 
+        /// <summary>Would touching this defeat Nim in the given form? (Used by NimFace to look worried.)</summary>
+        public bool Harms(ElementType form) =>
+            _kind == HazardKind.Fall || _harmsAllForms || ElementRules.IsWeakTo(form, _element);
+
         private void OnTriggerEnter2D(Collider2D other) => Check(other);
         private void OnTriggerStay2D(Collider2D other) => Check(other);
         private void OnCollisionEnter2D(Collision2D collision) => Check(collision.collider);

@@ -51,6 +51,7 @@ namespace Cloudfall.EditorTools
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             _level = new GameObject("Level").transform;
 
+            _bubbleClampX = new Vector2(0.2f, 19.8f); // keep speech bubbles inside the tower
             GameObject player = BuildPlayer(settings, noFriction, playerLayer, new Vector2(4f, 0.05f), allPowers: false);
 
             // 20 blocks wide at 16:9 = orthographic size 5.625 (exactly 320×180 px of 16 px blocks).
@@ -81,6 +82,8 @@ namespace Cloudfall.EditorTools
             BuildLevel4();
             BuildRoof();
 
+            BuildTowerCritters();
+            BuildRunStats("tower", parSeconds: 300f, parPoofs: 10);
             BuildTowerAmbience();
             BuildAtmosphere(cam, globalLight, new (string, float, string, string, string, float)[]
             {
@@ -300,6 +303,27 @@ namespace Cloudfall.EditorTools
             end.transform.position = new Vector2(15.5f, 41.5f);
             Trigger(end, new Vector2(7f, 3f), Vector2.zero);
             end.AddComponent<EndingTrigger>();
+        }
+
+        /// <summary>The locals Nim meets on the way up: each gives a hint first, then a bit of chat.</summary>
+        private static void BuildTowerCritters()
+        {
+            Critter("Frog", 11.3f, 6f, _frog,
+                "Ribbit! That fire's been hogging my pond for weeks.",
+                "Fill the big bowl and the lift goes up. Frogs know things.",
+                "You're a cloud? Rain on me sometime!");
+            Critter("Mole", 5f, 12f, _mole,
+                "Psst. Plates like heavy things.",
+                "Stones are heavy. Just saying.",
+                "Up there? Too bright. I'll stay down here, thanks.");
+            Critter("Salamander", 7.3f, 24f, _salamander,
+                "Braziers get sleepy. Light both before they nod off!",
+                "Lava hates water. Splash it and it turns to stone... for a bit.",
+                "Careful in the wind if you're all fiery. Trust me.");
+            Critter("Bird", 7.5f, 30f, _bird,
+                "Two flaps! Jump, then jump again in the air.",
+                "Hold jump while falling to float, like a feather.",
+                "Your family? Big grumpy cloud, right at the top. They've been looking for you.");
         }
 
         private static void BuildTowerAmbience()

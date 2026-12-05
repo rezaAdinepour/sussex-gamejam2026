@@ -54,6 +54,7 @@ namespace Cloudfall.EditorTools
         public static void Build()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            _bubbleClampX = new Vector2(-10000f, 10000f);
 
             _groundLayer = EnsureLayer("Ground");
             int playerLayer = EnsureLayer("Player");
@@ -107,8 +108,9 @@ namespace Cloudfall.EditorTools
             var visual = new GameObject("Visual");
             visual.transform.SetParent(go.transform, false);
             var sr = visual.AddComponent<SpriteRenderer>();
-            sr.sprite = _nim;
+            sr.sprite = _nimBody;
             sr.sortingOrder = 10;
+            AddFace(visual.transform);
 
             go.AddComponent<PlayerInputReader>();
             var controller = go.AddComponent<PlayerController>();
@@ -124,6 +126,8 @@ namespace Cloudfall.EditorTools
 
             var fx = go.AddComponent<PlayerFx>();
             SetRef(fx, "_glow", PointLight(go.transform, new Vector2(0f, 0.5f), Color.white, 0.45f, 3.5f, false));
+            var voice = go.AddComponent<NimVoice>();
+            SetRef(voice, "_bubble", CreateBubble(go.transform, new Vector2(0f, 1.35f)));
 
             Set(elements, "_startUnlocked", p =>
             {
@@ -160,7 +164,7 @@ namespace Cloudfall.EditorTools
 
             UIText(canvasGo.transform, "Controls",
                 "A/D move   Space jump (hold to glide as Air)   J use power   Q/E switch form",
-                28f, TextAlignmentOptions.TopLeft, Ink);
+                24f, TextAlignmentOptions.BottomLeft, Ink);
 
             var panel = new GameObject("DefeatMessage", typeof(RectTransform));
             panel.transform.SetParent(canvasGo.transform, false);
@@ -192,6 +196,8 @@ namespace Cloudfall.EditorTools
             ending.AddComponent<CanvasGroup>();
             var endingUi = ending.AddComponent<EndingUI>();
             SetRef(endingUi, "_body", UIText(ending.transform, "Body", "", 80f, TextAlignmentOptions.Center, Sand));
+
+            BuildRunHud(canvasGo.transform);
         }
 
         private static GameObject Panel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
@@ -650,6 +656,7 @@ namespace Cloudfall.EditorTools
             _square = MakeSprite("square", square, new Vector2(0.5f, 0.5f));
             _squareBottom = MakeSprite("square_bottom", square, new Vector2(0.5f, 0f));
             _nim = MakeSprite("nim", NimPixels(), new Vector2(0.5f, 0f));
+            _nimBody = MakeSprite("nim_body", NimPixels(eyes: false), new Vector2(0.5f, 0f));
         }
 
         private static Sprite MakeSprite(string name, Color32[] pixels, Vector2 pivot)
@@ -692,7 +699,7 @@ namespace Cloudfall.EditorTools
         }
 
         /// <summary>Nim, a little cloud with eyes and pink cheeks (row 0 = top).</summary>
-        private static Color32[] NimPixels()
+        private static Color32[] NimPixels(bool eyes = true)
         {
             string[] art =
             {
@@ -723,7 +730,7 @@ namespace Cloudfall.EditorTools
             for (int x = 0; x < 16; x++)
             {
                 char c = art[row][x];
-                Color32 col = c == '#' ? white : c == '-' ? shade : c == 'o' ? eye : c == 'p' ? pink : clear;
+                Color32 col = c == '#' ? white : c == '-' ? shade : c == 'o' ? (eyes ? eye : white) : c == 'p' ? pink : clear;
                 px[(15 - row) * 16 + x] = col; // texture rows go bottom → top
             }
             return px;

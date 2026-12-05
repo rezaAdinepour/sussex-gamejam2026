@@ -286,9 +286,11 @@ namespace Cloudfall.EditorTools
                 MakeTexSprite("decor_flower_white", 16, 16, FlowerPixels(Color.white), new Vector2(0.5f, 0f), false),
                 MakeTexSprite("decor_flower_blue", 16, 16, FlowerPixels(Water), new Vector2(0.5f, 0f), false),
             };
+            MakePeopleSprites();
         }
 
-        private static Sprite MakeTexSprite(string name, int w, int h, Color32[] pixels, Vector2 pivot, bool repeat, bool smooth = false)
+        private static Sprite MakeTexSprite(string name, int w, int h, Color32[] pixels, Vector2 pivot, bool repeat, bool smooth = false,
+            Vector4 border = default)
         {
             Directory.CreateDirectory(GeneratedDir);
             string path = $"{GeneratedDir}/{name}.png";
@@ -308,6 +310,7 @@ namespace Cloudfall.EditorTools
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = true;
+            importer.spriteBorder = border; // L, B, R, T in pixels (for 9-sliced sprites)
             var s = new TextureImporterSettings();
             importer.ReadTextureSettings(s);
             s.spriteAlignment = (int)SpriteAlignment.Custom;
@@ -476,7 +479,7 @@ namespace Cloudfall.EditorTools
         {
             "................", "................", "................", "................",
             "................", "................", "................", "......llll......",
-            "....llgggggl....", "...lgggggggggl..", "..lgggggggggggg.", "..gggggggggggggd.",
+            "....llgggggl....", "...lgggggggggl..", "..lgggggggggggg.", "..ggggggggggggd.",
             "..ggggggggggggdd", "..dggggggggggddd", "...ddgggggggddd.", "....dddddddddd..",
         }, ('g', Hex("8fa376")), ('l', Hex("b3c497")), ('d', Hex("6f8259")));
 

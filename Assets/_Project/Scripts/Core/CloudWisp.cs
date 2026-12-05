@@ -29,6 +29,9 @@ namespace Cloudfall.Core
             CollectedChanged = null;
         }
 
+        /// <summary>Called when a level (re)starts so a quick restart begins from zero.</summary>
+        public static void ResetCount() => Collected = 0;
+
         private void Reset() => GetComponent<Collider2D>().isTrigger = true;
 
         private void Awake()

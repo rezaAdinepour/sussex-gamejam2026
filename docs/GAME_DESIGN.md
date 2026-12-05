@@ -126,6 +126,23 @@ and climbs back up to it. Built by **Cloudfall → Build Tower Level (main game)
 - 5 hidden **cloud wisps** (collectibles), plus a title card for each area and an ending screen with the wisp count.
 - Each band has its own sky and light colour, and its own ambient particles (fireflies → leaves → dust → embers → wind → storm → sunset).
 
+### 4.2 Competitive layer (speedrun-friendly)
+- **Timer** starts when Nim first moves and stops at the family. The **poof** (defeat) counter sits under it.
+- **Splits** at every area title, shown green or red against your best split there.
+- **Personal best**, a **local top-5 leaderboard** (time, poofs, wisps, date), and **NEW PERSONAL BEST!** on the ending screen.
+- **Rank** from three goals: under 5:00, 10 poofs or fewer, every cloud wisp.
+  0–3 goals met = *Little Puff* → *Brave Drizzle* → *Storm Climber* → *Cloud Champion*.
+- **Quick restart:** R (or gamepad Select) restarts the run instantly.
+- Saved with PlayerPrefs (`RunStats`, `RunHUD`, `EndingUI`).
+
+### 4.3 Humanising Nim and the world
+- **Nim's face** (`NimFace`): separate eye sprites that blink, look where Nim moves, go wide near anything that
+  would poof the current form, squint happily at wisps and orbs, spin dizzy after a respawn, and doze off when idle.
+- **Nim's voice** (`NimVoice`): short, warm thoughts in a speech bubble on arriving somewhere new, gaining a power,
+  finding a wisp, getting back up (with milestones at 5/10/20/40 poofs), napping, and seeing the family again.
+- **Critters** (`Critter`): a frog, a mole, a salamander and a bird. Each hops about, turns to look at Nim, and gives a hint first, then a bit of chat.
+  The bird's last line hints that the family has been looking for Nim.
+
 ### Companion spirits (optional, from the concept art)
 Each shrine releases a small spirit that follows Nim and shows the active power: a **blue water wisp**, a **stone sprite**, a **sun spark**, and a **wind puff**. A **pink heart spirit** at Cloud Home represents the family.
 
